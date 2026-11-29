@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getProject, projects } from '../content'
 import StatusBadge from '../components/StatusBadge'
+import Portrait from '../components/select/Portrait'
 
 export default function ProjectPage() {
   const { id } = useParams()
@@ -18,7 +19,7 @@ export default function ProjectPage() {
     <main className="page" style={{ ['--accent' as string]: p.color }}>
       <nav><Link to="/">← Back to Select</Link></nav>
       <header className="hero">
-        <img src={p.portrait} alt={`${p.name} portrait (placeholder)`} width={120} height={160} />
+        <div className="hero-portrait"><Portrait p={p} /></div>
         <div>
           <h1>{p.name}</h1>
           <p className="subtitle">{p.title} · Special move: <em>{p.specialMove}</em></p>

@@ -1,40 +1,39 @@
-import { Link } from 'react-router-dom'
-import { lockedSlots, projects } from '../content'
-import type { Team } from '../content/types'
-import StatusBadge from '../components/StatusBadge'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import CharacterSelect from '../components/select/CharacterSelect'
+import PlayerCard from '../components/select/PlayerCard'
+import ProjectList from '../components/ProjectList'
 
-const teams: { team: Team; label: string }[] = [
-  { team: 'hardware', label: 'Team Hardware' },
-  { team: 'software', label: 'Team Software' },
-]
+type View = 'select' | 'list'
 
 export default function Home() {
+  const [params, setParams] = useSearchParams()
+  const [view, setView] = useState<View>(() =>
+    params.get('view') === 'list' || localStorage.getItem('view') === 'list' ? 'list' : 'select')
+
+  useEffect(() => { localStorage.setItem('view', view) }, [view])
+
+  const toggle = () => {
+    const next: View = view === 'list' ? 'select' : 'list'
+    setView(next)
+    setParams(next === 'list' ? { view: 'list' } : {}, { replace: true })
+  }
+
   return (
-    <main className="page">
-      <header>
-        <h1>Kellie Chung</h1>
-        <p>TODO: one-line intro.</p>
+    <main className="page page-wide">
+      <header className="home-header">
+        <div>
+          <h1 className="site-title">Select Your Build</h1>
+          <p className="intro">Kellie Chung · TODO: one-line intro.</p>
+        </div>
+        <div className="header-actions">
+          <PlayerCard />
+          <button className="btn view-toggle" aria-pressed={view === 'list'} onClick={toggle}>
+            {view === 'list' ? '🎮 View as select screen' : '☰ View as list'}
+          </button>
+        </div>
       </header>
-      {teams.map(({ team, label }) => (
-        <section key={team} aria-labelledby={`h-${team}`}>
-          <h2 id={`h-${team}`}>{label}</h2>
-          <ul className="list">
-            {projects.filter((p) => p.team === team).map((p) => (
-              <li key={p.id} style={{ borderLeftColor: p.color }}>
-                <Link to={`/project/${p.id}`}><strong>{p.name}</strong>: {p.title}</Link>{' '}
-                <StatusBadge status={p.status} />
-                <p>{p.tagline}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      <section aria-labelledby="h-locked">
-        <h2 id="h-locked">Coming Soon</h2>
-        <ul className="list">
-          {lockedSlots.map((s) => <li key={s.id} className="locked">{s.label} (Coming Soon)</li>)}
-        </ul>
-      </section>
+      {view === 'list' ? <ProjectList /> : <CharacterSelect />}
     </main>
   )
 }
