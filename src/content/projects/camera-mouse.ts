@@ -3,10 +3,10 @@ import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
 
 const project: Project = {
   id: 'camera-mouse',
-  order: 2,
+  order: 9,
   name: 'Camera-Controlled Mouse',
   title: 'The Mind-Reader',
-  team: 'hardware',
+  team: 'software',
   status: 'complete',
   tagline: 'Computer vision that controls your cursor with a webcam.',
   specialMove: 'Hand-Tracking Cursor',
