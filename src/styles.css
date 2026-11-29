@@ -344,15 +344,19 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
   .home-select .stage-info .stats { margin: .25rem 0; }
   .home-select .preview-tagline { margin: .25rem 0; font-size: .92rem; }
   .home-select .board-wrap { min-height: 0; display: flex; flex-direction: column; }
-  .home-select .board { flex: 1 1 auto; min-height: 0; container-type: size; grid-template-columns: minmax(0, 1fr);
-    justify-content: stretch; align-content: center; justify-items: center; gap: 2.5cqh; padding: 2.5cqh 1rem; }
-  .home-select .board-row {
-    /* tile edge = the smaller of: width share of 5 columns, height share of 3 rows (minus name band) */
-    --tile: min(calc((100cqw - 2.1rem - 2rem - (var(--cols) - 1) * 1.6cqw - 2.5rem) / var(--cols)), calc((100cqh - 10cqh) / 3 - 2.1rem - 10px));
-    grid-template-columns: 2.1rem auto; }
-  .home-select .board-tiles { grid-template-columns: repeat(var(--cols), var(--tile)); gap: 1.6cqw; }
-  .home-select .tile-name { font-size: clamp(.66rem, calc(var(--tile) * .11), .95rem); }
-  .home-select .p1-pointer { width: clamp(26px, calc(var(--tile) * .3), 44px); }
+  /* board: three rows that split the full height; tiles stretch to fill each row */
+  .home-select .board { flex: 1 1 auto; min-height: 0; container-type: size; display: grid;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(.6rem, 2.2cqh, 1.4rem); padding: clamp(.75rem, 3cqh, 1.6rem) clamp(.75rem, 2.5cqw, 1.6rem) clamp(1rem, 3.5cqh, 1.8rem); }
+  .home-select .board-row { grid-template-columns: clamp(1.8rem, 4.5cqw, 2.6rem) minmax(0, 1fr); gap: clamp(.4rem, 1.4cqw, .9rem); min-height: 0; }
+  .home-select .board-label { font-size: clamp(.75rem, 2.6cqh, 1rem); }
+  .home-select .board-tiles { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: clamp(.4rem, 1.8cqw, 1.1rem); min-height: 0; }
+  .home-select .tile { display: flex; flex-direction: column; min-height: 0; }
+  .home-select .tile-art { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; display: flex; align-items: center; justify-content: center; }
+  .home-select .tile-art .portrait-img { width: 100%; height: 100%; padding: 6%; object-fit: contain; aspect-ratio: auto; }
+  .home-select .tile-art .portrait-svg { height: 100%; width: auto; max-width: 100%; }
+  .home-select .tile-name { flex: none; font-size: clamp(.7rem, 3.2cqh, 1.05rem); padding: .15rem .3rem .25rem; }
+  .home-select .p1-pointer { width: clamp(26px, 9cqh, 46px); }
   .home-select .hintbar { flex: none; }
 }
 
@@ -371,3 +375,35 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 }
 .stage-info .badges { flex-wrap: nowrap; }
 @media (max-width: 899px) { .stage-info .badge { font-size: .74rem; padding: 0 .45rem; white-space: nowrap; } }
+
+/* Short desktop screens: compact info card so the stage keeps its room */
+@media (min-width: 900px) and (max-height: 820px) {
+  .home-select .stage-info { padding-block: 0 .1rem; }
+  .home-select .stage-info .badge { font-size: .74rem; }
+  .home-select .preview-tagline { font-size: .86rem; line-height: 1.35; margin: .15rem 0; }
+  .home-select .stage-info .special { margin: .1rem 0 .25rem; font-size: .92rem; }
+  .home-select .stage-info .stats { gap: .1rem .9rem; margin: .15rem 0; }
+  .home-select .stat dt { font-size: .76rem; }
+  .home-select .bar { height: 14px; border-width: 2.5px; }
+  .home-select .btn-select { min-height: 40px; font-size: 1.05rem; margin-top: .3rem; }
+  .home-select .screen-title { font-size: 1.1rem; }
+  .home-select .site-title { font-size: 1.7rem; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .home-select .left-col { flex-direction: row; }
+  .home-select .left-col .stage { flex: 1.15 1 0; min-width: 0; }
+  .home-select .info-wrap { flex: 1 1 0; min-width: 0; display: flex; }
+  .home-select .info-wrap > div { display: flex; flex: 1; }
+  .home-select .stage-info { display: flex; flex-direction: column; justify-content: center; }
+  .home-select .stage-info .stats { grid-template-columns: 1fr; }
+  .home-select .stage-info .stat { grid-template-columns: 7rem 1fr; }
+  .home-select .np-name { font-size: clamp(1.1rem, 2vw, 1.8rem); }
+}
+.info-wrap > div { min-width: 0; }
+.stage-info { min-width: 0; max-width: 100%; overflow: hidden; }
+.stage-info .badges { overflow: hidden; }
+.stage-info .badge { white-space: nowrap; }
+@media (min-width: 900px) and (max-height: 820px) {
+  .home-select .left-col .stage { flex: 1 1 0; }
+  .home-select .stage-info .badge { font-size: .7rem; padding: 0 .4rem; }
+}
