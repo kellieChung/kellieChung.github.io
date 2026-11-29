@@ -1,0 +1,46 @@
+export type Team = 'hardware' | 'software'
+export type Status = 'complete' | 'in-progress' | 'demo'
+
+export interface Stats {
+  hardware: number
+  software: number
+  aiCv: number
+  realWorldData: number
+  difficulty: number
+}
+
+export interface Panel { image?: string; caption: string; speech?: string }
+export interface Episode { title: string; panels: Panel[] }
+export interface GalleryItem { src: string; alt: string; caption: string }
+
+export interface Project {
+  id: string
+  order: number
+  name: string
+  title: string
+  team: Team
+  status: Status
+  tagline: string
+  specialMove: string
+  stats: Stats // 1–5, placeholders to tune
+  myRole: string
+  teamCredits: string
+  tags: string[]
+  techStack: string[]
+  portrait: string
+  color: string
+  links: { live?: string; repo?: string; video?: string }
+  episodes: Episode[]
+  behindTheScenes: {
+    problem: string
+    approach: string
+    iterations: string[]
+    technicalDetails: string // markdown
+    results: string
+    nextSteps: string
+  }
+  gallery: GalleryItem[]
+  credits?: string
+}
+
+export interface LockedSlot { id: string; locked: true; label: string }

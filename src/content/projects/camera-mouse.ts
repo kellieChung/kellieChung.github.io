@@ -1,0 +1,26 @@
+import type { Project } from '../types'
+import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
+
+const project: Project = {
+  id: 'camera-mouse',
+  order: 2,
+  name: 'Camera-Controlled Mouse',
+  title: 'The Mind-Reader',
+  team: 'hardware',
+  status: 'complete',
+  tagline: 'Computer vision that controls your cursor with a webcam.',
+  specialMove: 'Hand-Tracking Cursor',
+  stats: { ...TODO_STATS },
+  myRole: 'TODO: solo project? what did you build?',
+  teamCredits: 'TODO',
+  tags: ['computer vision'],
+  techStack: ['TODO'],
+  portrait: '/art/placeholder.svg',
+  color: '#bde0fe',
+  links: {  },
+  episodes: todoEpisodes(),
+  behindTheScenes: todoBTS(),
+  gallery: [],
+}
+
+export default project
