@@ -16,7 +16,7 @@ const project: Project = {
   teamCredits: 'TODO',
   tags: ['3D printing', 'Raspberry Pi Pico', 'speed build'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/bobo-sticker.webp',
   color: '#e4c1f9',
   links: {  },
   episodes: todoEpisodes(),
