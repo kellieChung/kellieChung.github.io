@@ -19,6 +19,7 @@ a { color: #1d4ed8; }
 .locked { color: #555; font-style: italic; }
 .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: .1rem .5rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--mint); }
 .badge-in-progress { background: var(--butter); }
+.badge-beta { background: var(--blue); }
 .badge-demo { background: var(--lilac); }
 .hero { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
 .hero img { background: var(--accent); border: 3px solid var(--ink); border-radius: 16px; }

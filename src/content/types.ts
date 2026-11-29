@@ -1,5 +1,5 @@
 export type Team = 'hardware' | 'software'
-export type Status = 'complete' | 'in-progress' | 'demo'
+export type Status = 'complete' | 'in-progress' | 'beta' | 'demo'
 
 export interface Stats {
   hardware: number

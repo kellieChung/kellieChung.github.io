@@ -7,7 +7,7 @@ const project: Project = {
   name: 'Lodestar',
   title: 'The Navigator',
   team: 'software',
-  status: 'in-progress',
+  status: 'beta',
   tagline: 'A student planner that auto-syncs with Canvas.',
   specialMove: 'Canvas Auto-Sync',
   stats: { ...TODO_STATS },
