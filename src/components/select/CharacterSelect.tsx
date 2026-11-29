@@ -62,10 +62,12 @@ export default function CharacterSelect({ onToggleList }: { onToggleList: () => 
         <h2 className="screen-title">Select Your Build</h2>
       </div>
       <div className="screen-body">
-        <PreviewPanel slot={current} />
+        <div className="left-col">
+          <PreviewPanel slot={current} />
+          <div className="info-wrap"><FighterInfo slot={current} onSelect={() => select(current)} /></div>
+        </div>
         <div className="board-wrap">
-          <FighterInfo slot={current} onSelect={() => select(current)} />
-          <div className="board" role="listbox" aria-label="Choose a project" onKeyDown={onKeyDown}>
+          <div className="board" style={{ ['--cols' as string]: Math.max(...rows.map((r) => r.slots.length)) }} role="listbox" aria-label="Choose a project" onKeyDown={onKeyDown}>
             {rows.map((row, r) => (
               <div className={`board-row board-row-${row.label.toLowerCase()}`} role="group" aria-label={row.label} key={row.label}>
                 <span className="board-label" aria-hidden="true">{row.label}</span>

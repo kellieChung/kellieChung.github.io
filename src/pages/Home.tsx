@@ -20,7 +20,7 @@ export default function Home() {
   }
 
   return (
-    <main className="page page-wide">
+    <main className={`page page-wide${view === 'select' ? ' home-select' : ''}`}>
       <header className="home-header">
         <div>
           <h1 className="site-title">Kellie Chung</h1>

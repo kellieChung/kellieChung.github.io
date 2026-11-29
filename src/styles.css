@@ -165,7 +165,7 @@ a { color: #8a3a22; text-underline-offset: 3px; }
   color: var(--cream); background: var(--wood-dark); border: 3px solid var(--outline); border-radius: 10px; text-shadow: 0 2px 0 var(--outline); }
 .board-row-software .board-label { background: #5e9fb8; }
 .board-row-locked .board-label { background: #9a8f8f; }
-.board-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.board-tiles { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .5rem; }
 .tile { position: relative; padding: 0; font: inherit; color: var(--text); background: var(--cream); border: 4px solid var(--outline); border-radius: 12px;
   box-shadow: 0 5px 0 var(--outline); overflow: visible; transition: transform .1s ease, box-shadow .1s ease; }
 .tile-art { display: block; aspect-ratio: 1; background: var(--accent); border-radius: 8px 8px 0 0; overflow: hidden;
@@ -196,7 +196,7 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
   .board-row { grid-template-columns: 1.45rem minmax(0, 1fr); gap: .3rem; }
   .board-label { font-size: .68rem; letter-spacing: .08em; }
   .board-tiles { gap: .3rem; max-width: none; }
-  .board-wrap { flex-direction: column-reverse; justify-content: flex-start; }
+
   .stage-portrait { width: min(46vw, 200px); }
   .tile-name { font-size: .56rem; letter-spacing: -.02em; padding-inline: 0; white-space: normal; overflow-wrap: normal; line-height: 1.1; min-height: 2.4em; display: grid; place-items: center; }
   .hintbar { display: none; }
@@ -312,3 +312,62 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .hero-portrait:has(.portrait-img) { background: none; border: 0; box-shadow: none; padding: 0; align-self: center; }
 .preview-title { margin: 0; font: 600 .9rem var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: #8a3a22; }
 .tile .face-crop { padding: 2%; }
+
+/* ---------- Stable info card ---------- */
+.preview-tagline { min-height: calc(3 * 1.45em); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; align-content: center; }
+.stage-info .special { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage-info.is-locked .stats { opacity: .45; }
+.btn-select:disabled { filter: grayscale(.8) opacity(.7); cursor: not-allowed; transform: none; }
+
+/* ---------- Desktop: fill the viewport, scale everything to fit ---------- */
+@media (min-width: 900px) and (min-height: 600px) {
+  .home-select { max-width: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: .6rem clamp(1rem, 2.5vw, 2.5rem) .75rem; }
+  .home-select .home-header { flex: none; align-items: center; }
+  .home-select .site-title { font-size: clamp(1.8rem, 4.2vh, 2.8rem); }
+  .home-select .intro { margin-top: .15rem; }
+  .home-select .css-screen { flex: 1 1 auto; min-height: 0; margin-top: .5rem; }
+  .home-select .screen-body { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(.75rem, 1.4vw, 1.5rem); }
+
+  /* stage: portrait takes all the height left over by the nameplate */
+  .home-select .stage-inner { justify-content: flex-end; padding: clamp(.75rem, 2vh, 1.5rem) 1rem clamp(1rem, 3vh, 2rem); }
+  .home-select .stage-portrait, .home-select .stage-portrait:has(.portrait-img) {
+    flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; }
+  .home-select .stage-portrait .portrait-img { width: auto; height: auto; max-width: 94%; max-height: 100%; object-fit: contain; }
+  .home-select .stage-portrait .portrait-svg { width: auto; height: 100%; max-width: 80%; }
+  .home-select .nameplate { flex: none; margin-top: -.75rem; }
+  .home-select .np-name { font-size: clamp(1.4rem, min(2.6vw, 4.2vh), 2.6rem); }
+
+  /* left column: stage fills, fixed-height info card below. right column: board only */
+  .home-select .left-col { min-height: 0; display: flex; flex-direction: column; gap: clamp(.5rem, 1.2vh, .9rem); }
+  .home-select .left-col .stage { flex: 1 1 auto; min-height: 0; }
+  .home-select .info-wrap { flex: none; }
+  .home-select .stage-info .stats { margin: .25rem 0; }
+  .home-select .preview-tagline { margin: .25rem 0; font-size: .92rem; }
+  .home-select .board-wrap { min-height: 0; display: flex; flex-direction: column; }
+  .home-select .board { flex: 1 1 auto; min-height: 0; container-type: size; grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch; align-content: center; justify-items: center; gap: 2.5cqh; padding: 2.5cqh 1rem; }
+  .home-select .board-row {
+    /* tile edge = the smaller of: width share of 5 columns, height share of 3 rows (minus name band) */
+    --tile: min(calc((100cqw - 2.1rem - 2rem - (var(--cols) - 1) * 1.6cqw - 2.5rem) / var(--cols)), calc((100cqh - 10cqh) / 3 - 2.1rem - 10px));
+    grid-template-columns: 2.1rem auto; }
+  .home-select .board-tiles { grid-template-columns: repeat(var(--cols), var(--tile)); gap: 1.6cqw; }
+  .home-select .tile-name { font-size: clamp(.66rem, calc(var(--tile) * .11), .95rem); }
+  .home-select .p1-pointer { width: clamp(26px, calc(var(--tile) * .3), 44px); }
+  .home-select .hintbar { flex: none; }
+}
+
+/* Mobile / narrow: stage, then board, then info card */
+.left-col { display: contents; }
+.left-col .stage { order: 1; }
+.info-wrap { order: 3; }
+.board-wrap { order: 2; }
+@media (min-width: 900px) { .left-col { display: flex; flex-direction: column; gap: .75rem; } }
+@media (max-width: 899px) { .screen-body { display: flex; flex-direction: column; } .board-wrap { flex-direction: column; } }
+@media (max-width: 899px), (max-height: 599px) {
+  .stage-portrait, .stage-portrait:has(.portrait-img) { width: 100%; height: min(50vw, 240px); display: flex; align-items: center; justify-content: center; }
+  .stage-portrait .portrait-img { width: auto; height: auto; max-width: 92%; max-height: 100%; }
+  .stage-portrait .portrait-svg { width: auto; height: 100%; }
+  .np-name { white-space: nowrap; font-size: clamp(1.05rem, 5.2vw, 1.6rem); }
+}
+.stage-info .badges { flex-wrap: nowrap; }
+@media (max-width: 899px) { .stage-info .badge { font-size: .74rem; padding: 0 .45rem; white-space: nowrap; } }
