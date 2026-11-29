@@ -7,14 +7,12 @@ import PlaceholderPortrait from './PlaceholderPortrait'
 interface Props {
   slot: Slot
   active: boolean
-  tilt: number
   onHover: () => void
   onActivate: () => void
 }
 
-const FighterTile = forwardRef<HTMLButtonElement, Props>(({ slot, active, tilt, onHover, onActivate }, ref) => {
+const FighterTile = forwardRef<HTMLButtonElement, Props>(({ slot, active, onHover, onActivate }, ref) => {
   const locked = isLocked(slot)
-  const name = locked ? 'Locked: Coming Soon' : slot.name
   return (
     <button
       ref={ref}
@@ -22,19 +20,21 @@ const FighterTile = forwardRef<HTMLButtonElement, Props>(({ slot, active, tilt, 
       role="option"
       aria-selected={active}
       aria-disabled={locked || undefined}
+      aria-label={locked ? 'Locked fighter: coming soon' : `${slot.name}, ${slot.title}`}
       tabIndex={active ? 0 : -1}
       className={`tile${active ? ' active' : ''}${locked ? ' locked' : ''}`}
-      style={{ ['--accent' as string]: locked ? '#a89c9c' : slot.color, ['--tilt' as string]: `${tilt}deg` }}
+      style={{ ['--accent' as string]: locked ? '#a89c9c' : slot.color }}
       onMouseEnter={onHover}
       onFocus={onHover}
       onClick={onActivate}
     >
-      {active && <img className="p1-pointer" src="/ui/pointer-big.png" alt="" aria-hidden="true" />}
       <span className="tile-art" aria-hidden="true">
-        {locked ? <PlaceholderPortrait color="#a89c9c" initial="?" locked label="" /> : <Portrait p={slot} />}
+        {locked
+          ? <PlaceholderPortrait color="#a89c9c" initial="?" locked label="" crop="face" />
+          : <Portrait p={slot} crop="face" />}
       </span>
-      <span className="tile-name">{locked ? '???' : slot.name}</span>
-      <span className="sr-only">{name}</span>
+      <span className="tile-name" aria-hidden="true">{locked ? '???' : slot.name}</span>
+      {active && <img className="p1-pointer" src="/ui/pointer-big.png" alt="" aria-hidden="true" />}
     </button>
   )
 })

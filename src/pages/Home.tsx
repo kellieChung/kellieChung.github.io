@@ -23,8 +23,8 @@ export default function Home() {
     <main className="page page-wide">
       <header className="home-header">
         <div>
-          <h1 className="site-title">Select Your Build</h1>
-          <p className="intro">Kellie Chung · TODO: one-line intro.</p>
+          <h1 className="site-title">Kellie Chung</h1>
+          <p className="intro">TODO: one-line intro.</p>
         </div>
         <div className="header-actions">
           <PlayerCard />
@@ -33,7 +33,7 @@ export default function Home() {
           </button>
         </div>
       </header>
-      {view === 'list' ? <ProjectList /> : <CharacterSelect />}
+      {view === 'list' ? <ProjectList /> : <CharacterSelect onToggleList={toggle} />}
     </main>
   )
 }

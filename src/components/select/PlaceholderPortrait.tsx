@@ -1,10 +1,10 @@
 // Original placeholder chibi: round head + body blob, ink outline. Replaced by real art later.
-export default function PlaceholderPortrait({ color, initial, locked = false, label }: {
-  color: string; initial: string; locked?: boolean; label: string
+export default function PlaceholderPortrait({ color, initial, locked = false, label, crop = 'full' }: {
+  color: string; initial: string; locked?: boolean; label: string; crop?: 'full' | 'face'
 }) {
   const fill = locked ? '#8a7e7e' : color
   return (
-    <svg viewBox="0 0 120 150" role="img" aria-label={label} className="portrait-svg">
+    <svg viewBox={crop === 'face' ? '8 6 104 104' : '0 0 120 150'} role="img" aria-label={label} className="portrait-svg">
       <path d="M18 146c0-30 18-50 42-50s42 20 42 50z" fill={fill} stroke="#97513e" strokeWidth="5" strokeLinejoin="round" />
       <circle cx="60" cy="56" r="44" fill={fill} stroke="#97513e" strokeWidth="5" />
       {locked ? (

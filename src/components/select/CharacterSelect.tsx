@@ -5,14 +5,15 @@ import { lockedSlots, projects } from '../../content'
 import FighterTile from './FighterTile'
 import PreviewPanel, { isLocked, type Slot } from './PreviewPanel'
 import ReadySplash from './ReadySplash'
+import FighterInfo from './FighterInfo'
 
 const SPLASH_MS = 520
 
-export default function CharacterSelect() {
+export default function CharacterSelect({ onToggleList }: { onToggleList: () => void }) {
   const rows = useMemo(() => [
-    { label: 'Team Hardware', slots: projects.filter((p) => p.team === 'hardware') as Slot[] },
-    { label: 'Team Software', slots: projects.filter((p) => p.team === 'software') as Slot[] },
-    { label: 'Coming Soon', slots: lockedSlots as Slot[] },
+    { label: 'Hardware', slots: projects.filter((p) => p.team === 'hardware') as Slot[] },
+    { label: 'Software', slots: projects.filter((p) => p.team === 'software') as Slot[] },
+    { label: 'Locked', slots: lockedSlots as Slot[] },
   ], [])
   const start = Math.max(0, rows[0].slots.findIndex((s) => s.id === 'frc'))
   const [pos, setPos] = useState({ r: 0, c: start })
@@ -47,6 +48,7 @@ export default function CharacterSelect() {
       case 'ArrowUp': r = (r - 1 + rows.length) % rows.length; c = Math.min(c, rows[r].slots.length - 1); break
       case 'Home': c = 0; break
       case 'End': c = rows[r].slots.length - 1; break
+      case 'l': case 'L': e.preventDefault(); onToggleList(); return
       default: return
     }
     e.preventDefault()
@@ -55,34 +57,45 @@ export default function CharacterSelect() {
   }
 
   return (
-    <div className="select-screen">
-      <PreviewPanel slot={current} onSelect={() => select(current)} />
-      {lockedMsg && <p className="locked-msg" role="status">This fighter is still locked. Coming soon!</p>}
-      <div className="roster" role="listbox" aria-label="Choose a project" onKeyDown={onKeyDown}>
-        {rows.map((row, r) => (
-          <div className="roster-row" role="group" aria-label={row.label} key={row.label}>
-            <h2 className="row-label">{row.label}</h2>
-            <div className="tiles">
-              {row.slots.map((slot, c) => (
-                <FighterTile
-                  key={slot.id}
-                  ref={(el) => { refs.current[slot.id] = el }}
-                  slot={slot}
-                  active={r === pos.r && c === pos.c}
-                  tilt={((r * 7 + c * 3) % 5) - 2}
-                  onHover={() => setPos({ r, c })}
-                  onActivate={() => {
-                    // On touch, the first tap previews and the second tap selects.
-                    if (r === pos.r && c === pos.c) select(slot)
-                    else setPos({ r, c })
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
+    <div className="css-screen frame-wood">
+      <div className="screen-bar">
+        <h2 className="screen-title">Select Your Build</h2>
       </div>
-      <p className="hint" aria-hidden="true">← → ↑ ↓ to move · Enter to select</p>
+      <div className="screen-body">
+        <PreviewPanel slot={current} />
+        <div className="board-wrap">
+          <FighterInfo slot={current} onSelect={() => select(current)} />
+          <div className="board" role="listbox" aria-label="Choose a project" onKeyDown={onKeyDown}>
+            {rows.map((row, r) => (
+              <div className={`board-row board-row-${row.label.toLowerCase()}`} role="group" aria-label={row.label} key={row.label}>
+                <span className="board-label" aria-hidden="true">{row.label}</span>
+                <div className="board-tiles">
+                  {row.slots.map((slot, c) => (
+                    <FighterTile
+                      key={slot.id}
+                      ref={(el) => { refs.current[slot.id] = el }}
+                      slot={slot}
+                      active={r === pos.r && c === pos.c}
+                      onHover={() => setPos({ r, c })}
+                      onActivate={() => {
+                        // On touch, the first tap previews and the second tap selects.
+                        if (r === pos.r && c === pos.c) select(slot)
+                        else setPos({ r, c })
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          {lockedMsg && <p className="locked-msg" role="status">Still locked. Coming soon!</p>}
+        </div>
+      </div>
+      <div className="hintbar" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Move</span>
+        <span><kbd>Enter</kbd> Select</span>
+        <span><kbd>L</kbd> List view</span>
+      </div>
       <AnimatePresence>
         {ready && !isLocked(ready) && <ReadySplash color={ready.color} name={ready.name} />}
       </AnimatePresence>
