@@ -16,7 +16,7 @@ const project: Project = {
   teamCredits: 'TODO',
   tags: ['web app', 'community'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/daotown-sticker.webp',
   color: '#ffc8dd',
   links: {  },
   episodes: todoEpisodes(),
