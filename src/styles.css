@@ -304,3 +304,10 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 }
 
 .site-footer { text-align: center; font-size: .85rem; padding: 1rem 1rem 5rem; color: #6b4a3f; }
+
+/* Real art (stickers) instead of placeholder chibis */
+.face-crop { object-fit: contain; object-position: center; padding: 6%; }
+.stage-portrait:has(.portrait-img) { width: min(94%, 50vh, 480px); }
+.hero-portrait:has(.portrait-img) { background: none; border: 0; box-shadow: none; padding: 0; align-self: center; }
+.preview-title { margin: 0; font: 600 .9rem var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: #8a3a22; }
+.tile .face-crop { padding: 2%; }

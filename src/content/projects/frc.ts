@@ -15,7 +15,7 @@ const project: Project = {
   teamCredits: 'FRC Team 987, The Highrollers: mentors and teammates. TODO: names to credit, if any.',
   tags: ['FRC', 'robotics', 'pose estimation'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/frc-sticker.webp',
   color: '#ffb3c6',
   links: {  },
   episodes: todoEpisodes(),
