@@ -33,7 +33,7 @@ const FighterTile = forwardRef<HTMLButtonElement, Props>(({ slot, active, onHove
           ? <PlaceholderPortrait color="#a89c9c" initial="?" locked label="" crop="face" />
           : <Portrait p={slot} crop="face" />}
       </span>
-      <span className="tile-name" aria-hidden="true">{locked ? '???' : slot.name}</span>
+      <span className="tile-name" aria-hidden="true">{locked ? '???' : slot.shortName ?? slot.name}</span>
       {active && <img className="p1-pointer" src="/ui/pointer-big.png" alt="" aria-hidden="true" />}
     </button>
   )

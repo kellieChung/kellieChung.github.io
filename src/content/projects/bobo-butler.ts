@@ -5,6 +5,7 @@ const project: Project = {
   id: 'bobo-butler',
   order: 5,
   name: 'BOBO Butler',
+  shortName: "BOBO",
   title: 'The Speedrunner',
   team: 'hardware',
   status: 'complete',

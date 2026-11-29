@@ -4,7 +4,8 @@ import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
 const project: Project = {
   id: 'frc',
   order: 1,
-  name: 'FRC Shoot-on-the-Move',
+  name: 'FRC 2026 Robot',
+  shortName: "FRC '26",
   title: 'The Sharpshooter',
   team: 'hardware',
   status: 'complete',

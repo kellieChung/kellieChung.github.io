@@ -5,6 +5,7 @@ const project: Project = {
   id: 'thief-catcher',
   order: 4,
   name: 'Thief Catcher',
+  shortName: "Thief",
   title: 'The Night Guard',
   team: 'hardware',
   status: 'complete',

@@ -5,6 +5,7 @@ const project: Project = {
   id: 'camera-mouse',
   order: 9,
   name: 'Camera-Controlled Mouse',
+  shortName: "Cam Mouse",
   title: 'The Mind-Reader',
   team: 'software',
   status: 'complete',

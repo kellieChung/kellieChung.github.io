@@ -5,6 +5,7 @@ const project: Project = {
   id: 'lodestar',
   order: 6,
   name: 'Lodestar',
+  shortName: "Lodestar",
   title: 'The Navigator',
   team: 'software',
   status: 'beta',

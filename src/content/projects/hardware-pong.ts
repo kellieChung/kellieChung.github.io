@@ -5,6 +5,7 @@ const project: Project = {
   id: 'hardware-pong',
   order: 3,
   name: 'Hardware Pong',
+  shortName: "Pong",
   title: 'The Retro Twins',
   team: 'hardware',
   status: 'complete',

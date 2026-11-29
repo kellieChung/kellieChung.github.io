@@ -17,6 +17,7 @@ export interface Project {
   id: string
   order: number
   name: string
+  shortName?: string // shown on small roster tiles
   title: string
   team: Team
   status: Status

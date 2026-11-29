@@ -5,6 +5,7 @@ const project: Project = {
   id: 'halosim',
   order: 7,
   name: 'HaloSim',
+  shortName: "HaloSim",
   title: 'The Moonwalker',
   team: 'software',
   status: 'complete',
