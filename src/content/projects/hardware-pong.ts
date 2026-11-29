@@ -15,7 +15,7 @@ const project: Project = {
   teamCredits: 'TODO',
   tags: ['LED matrix', 'game'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/pong-sticker.webp',
   color: '#caffbf',
   links: {  },
   episodes: todoEpisodes(),
