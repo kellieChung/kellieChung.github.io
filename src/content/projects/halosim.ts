@@ -16,7 +16,7 @@ const project: Project = {
   teamCredits: 'Code: Kellie Chung (with Claude). Scientific verification and art: my teammate.',
   tags: ['NASA Space Apps 2026', '3D', 'space'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/halosim-sticker.webp',
   color: '#ffd6a5',
   links: { live: 'https://halosim.vercel.app' },
   episodes: todoEpisodes(),
