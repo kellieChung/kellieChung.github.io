@@ -13,7 +13,7 @@ export default function PreviewPanel({ slot, onSelect }: { slot: Slot; onSelect:
   const reduce = useReducedMotion()
   const color = isLocked(slot) ? '#d9d6e0' : slot.color
   return (
-    <section className="preview" style={{ ['--accent' as string]: color }} aria-live="polite" aria-label="Fighter preview">
+    <section className="preview frame-card" style={{ ['--accent' as string]: color }} aria-live="polite" aria-label="Fighter preview">
       <AnimatePresence mode="wait">
         <motion.div
           key={slot.id}
@@ -29,7 +29,7 @@ export default function PreviewPanel({ slot, onSelect }: { slot: Slot; onSelect:
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           >
             {isLocked(slot)
-              ? <PlaceholderPortrait color="#2b2b33" initial="?" locked label="Locked fighter" />
+              ? <PlaceholderPortrait color="#a89c9c" initial="?" locked label="Locked fighter" />
               : <Portrait p={slot} />}
           </motion.div>
           <div className="preview-info">
@@ -47,7 +47,7 @@ export default function PreviewPanel({ slot, onSelect }: { slot: Slot; onSelect:
                 <p className="preview-tagline">{slot.tagline}</p>
                 <p className="special"><span>Special Move</span> {slot.specialMove}</p>
                 <StatBars stats={slot.stats} color={slot.color} />
-                <button className="btn btn-select" onClick={onSelect}>Select ▶</button>
+                <button className="btn btn-primary btn-select" onClick={onSelect}>Select ▶</button>
               </>
             )}
           </div>

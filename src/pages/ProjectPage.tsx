@@ -28,9 +28,9 @@ export default function ProjectPage() {
   return (
     <main className="page project" style={{ ['--accent' as string]: p.color }}>
       <nav className="topnav" aria-label="Project navigation">
-        <Link className="btn" to="/">← Back to Select</Link>
+        <Link className="btn" to="/"><img className="arrow" src="/ui/arrow-left.png" alt="" /> Back to Select</Link>
       </nav>
-      <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes ↓</a>
+      <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes <img className="arrow arrow-down" src="/ui/arrow-down.png" alt="" /></a>
 
       <header className="hero">
         <div className="hero-portrait"><Portrait p={p} /></div>
@@ -40,7 +40,7 @@ export default function ProjectPage() {
           <p className="hero-tagline">{p.tagline}</p>
           <div className="badges"><TeamBadge team={p.team} /> <StatusBadge status={p.status} /></div>
           <p className="special"><span>Special Move</span> {p.specialMove}</p>
-          <div className="role"><h2>My Role</h2><p>{p.myRole}</p></div>
+          <div className="role frame-card"><h2>My Role</h2><p>{p.myRole}</p></div>
           <dl className="meta">
             <dt>Tags</dt><dd>{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</dd>
             <dt>Tech stack</dt><dd>{p.techStack.map((t) => <span className="chip" key={t}>{t}</span>)}</dd>
@@ -60,7 +60,7 @@ export default function ProjectPage() {
 
       <Demo p={p} />
 
-      <article id="behind-the-scenes" className="bts" aria-labelledby="h-bts" tabIndex={-1}>
+      <article id="behind-the-scenes" className="bts frame-card" aria-labelledby="h-bts" tabIndex={-1}>
         <h2 id="h-bts">Behind the Scenes</h2>
         <h3>The problem</h3><p>{bts.problem}</p>
         <h3>Approach</h3><p>{bts.approach}</p>
@@ -75,9 +75,9 @@ export default function ProjectPage() {
       <Gallery items={p.gallery} />
 
       <nav className="prevnext" aria-label="Other fighters">
-        <Link className="btn" to={`/project/${prev.id}`}>← {prev.name}</Link>
+        <Link className="btn" to={`/project/${prev.id}`}><img className="arrow" src="/ui/arrow-left.png" alt="" /> {prev.name}</Link>
         <Link className="btn" to="/">Back to Select</Link>
-        <Link className="btn" to={`/project/${next.id}`}>{next.name} →</Link>
+        <Link className="btn" to={`/project/${next.id}`}>{next.name} <img className="arrow" src="/ui/arrow-right.png" alt="" /></Link>
       </nav>
     </main>
   )

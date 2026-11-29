@@ -24,14 +24,14 @@ const FighterTile = forwardRef<HTMLButtonElement, Props>(({ slot, active, tilt, 
       aria-disabled={locked || undefined}
       tabIndex={active ? 0 : -1}
       className={`tile${active ? ' active' : ''}${locked ? ' locked' : ''}`}
-      style={{ ['--accent' as string]: locked ? '#2b2b33' : slot.color, ['--tilt' as string]: `${tilt}deg` }}
+      style={{ ['--accent' as string]: locked ? '#a89c9c' : slot.color, ['--tilt' as string]: `${tilt}deg` }}
       onMouseEnter={onHover}
       onFocus={onHover}
       onClick={onActivate}
     >
-      {active && <span className="p1-tag" aria-hidden="true">P1</span>}
+      {active && <img className="p1-pointer" src="/ui/pointer-big.png" alt="" aria-hidden="true" />}
       <span className="tile-art" aria-hidden="true">
-        {locked ? <PlaceholderPortrait color="#2b2b33" initial="?" locked label="" /> : <Portrait p={slot} />}
+        {locked ? <PlaceholderPortrait color="#a89c9c" initial="?" locked label="" /> : <Portrait p={slot} />}
       </span>
       <span className="tile-name">{locked ? '???' : slot.name}</span>
       <span className="sr-only">{name}</span>

@@ -8,7 +8,7 @@ export default function Comic({ episode, index, color }: { episode: Episode; ind
       <h3 id={`ep-${index}`} className="ep-title">
         <span className="ep-num" style={{ background: color }}>EP {index + 1}</span> {episode.title}
       </h3>
-      <ol className={`comic comic-${Math.min(episode.panels.length, 6)}`}>
+      <ol className={`comic frame-wood comic-${Math.min(episode.panels.length, 6)}`}>
         {episode.panels.map((pn, k) => (
           <li key={k} className={`panel${isTodo(pn.caption) ? ' panel-todo' : ''}`} style={{ ['--tilt' as string]: `${((k * 5 + index) % 3) - 1}deg` }}>
             {pn.image ? (

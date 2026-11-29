@@ -35,7 +35,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
       </ul>
       <dialog
         ref={dialog}
-        className="lightbox"
+        className="lightbox frame-card"
         aria-label="Image viewer"
         onClose={() => { setOpen(null); lastTrigger.current?.focus() }}
         onClick={(e) => { if (e.target === dialog.current) setOpen(null) }}

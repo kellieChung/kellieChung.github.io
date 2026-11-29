@@ -16,7 +16,8 @@ export default function ProjectList() {
           <h2 id={`h-${team}`}>{label}</h2>
           <ul className="list">
             {projects.filter((p) => p.team === team).map((p) => (
-              <li key={p.id} style={{ borderLeftColor: p.color }}>
+              <li key={p.id} className="frame-cream">
+                <span className="swatch" style={{ background: p.color }} aria-hidden="true" />
                 <Link to={`/project/${p.id}`}><strong>{p.name}</strong>: {p.title}</Link>{' '}
                 <StatusBadge status={p.status} />
                 <p>{p.tagline}</p>
@@ -28,7 +29,7 @@ export default function ProjectList() {
       <section aria-labelledby="h-locked">
         <h2 id="h-locked">Coming Soon</h2>
         <ul className="list">
-          {lockedSlots.map((s) => <li key={s.id} className="locked">{s.label} (Coming Soon)</li>)}
+          {lockedSlots.map((s) => <li key={s.id} className="locked frame-cream">{s.label} (Coming Soon)</li>)}
         </ul>
       </section>
     </div>

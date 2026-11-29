@@ -24,7 +24,7 @@ export default function ReadySplash({ color, name }: { color: string; name: stri
       >
         PLAYER READY
       </motion.p>
-      <p className="splash-name">{name}</p>
+      <p className="splash-name frame-cream">{name}</p>
     </motion.div>
   )
 }

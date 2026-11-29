@@ -14,7 +14,7 @@ export default function PlayerCard() {
         </span>
       </button>
       {open && (
-        <section id="about" className="about" aria-label="About me">
+        <section id="about" className="about frame-card" aria-label="About me">
           <h2>About</h2>
           <p>TODO: a short about-me paragraph.</p>
           <ul>

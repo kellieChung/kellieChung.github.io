@@ -29,7 +29,7 @@ export default function Home() {
         <div className="header-actions">
           <PlayerCard />
           <button className="btn view-toggle" aria-pressed={view === 'list'} onClick={toggle}>
-            {view === 'list' ? '🎮 View as select screen' : '☰ View as list'}
+            <img src={view === 'list' ? '/ui/check-on.png' : '/ui/check-off.png'} alt="" width={28} height={30} /> View as list
           </button>
         </div>
       </header>
