@@ -16,7 +16,7 @@ const project: Project = {
   teamCredits: 'TODO',
   tags: ['computer vision'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/cam-mouse-sticker.webp',
   color: '#bde0fe',
   links: {  },
   episodes: todoEpisodes(),
