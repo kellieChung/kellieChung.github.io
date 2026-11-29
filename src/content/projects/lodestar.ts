@@ -16,7 +16,7 @@ const project: Project = {
   teamCredits: 'TODO',
   tags: ['web app', 'productivity'],
   techStack: ['TODO'],
-  portrait: '/art/placeholder.svg',
+  portrait: '/art/lodestar-sticker.webp',
   color: '#a0e7e5',
   links: {  },
   episodes: todoEpisodes(),
