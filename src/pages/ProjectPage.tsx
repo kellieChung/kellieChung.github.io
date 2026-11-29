@@ -1,13 +1,23 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import { getProject, projects } from '../content'
 import StatusBadge from '../components/StatusBadge'
+import TeamBadge from '../components/TeamBadge'
 import Portrait from '../components/select/Portrait'
+import Comic from '../components/project/Comic'
+import Demo from '../components/project/Demo'
+import Gallery from '../components/project/Gallery'
+import Markdown from '../components/project/Markdown'
 
 export default function ProjectPage() {
   const { id } = useParams()
   const p = id ? getProject(id) : undefined
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    document.title = p ? `${p.name} — ${p.title} | Kellie Chung` : 'Fighter not found | Kellie Chung'
+  }, [p])
+
   if (!p) return <main className="page"><h1>Fighter not found</h1><Link to="/">Back to Select</Link></main>
 
   const i = projects.indexOf(p)
@@ -16,52 +26,58 @@ export default function ProjectPage() {
   const bts = p.behindTheScenes
 
   return (
-    <main className="page" style={{ ['--accent' as string]: p.color }}>
-      <nav><Link to="/">← Back to Select</Link></nav>
+    <main className="page project" style={{ ['--accent' as string]: p.color }}>
+      <nav className="topnav" aria-label="Project navigation">
+        <Link className="btn" to="/">← Back to Select</Link>
+      </nav>
+      <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes ↓</a>
+
       <header className="hero">
         <div className="hero-portrait"><Portrait p={p} /></div>
-        <div>
-          <h1>{p.name}</h1>
-          <p className="subtitle">{p.title} · Special move: <em>{p.specialMove}</em></p>
-          <p>{p.tagline}</p>
-          <StatusBadge status={p.status} />
-          <p><strong>Tags:</strong> {p.tags.join(', ')}</p>
-          <p><strong>Tech:</strong> {p.techStack.join(', ')}</p>
+        <div className="hero-info">
+          <p className="preview-title">{p.title}</p>
+          <h1 className="hero-name">{p.name}</h1>
+          <p className="hero-tagline">{p.tagline}</p>
+          <div className="badges"><TeamBadge team={p.team} /> <StatusBadge status={p.status} /></div>
+          <p className="special"><span>Special Move</span> {p.specialMove}</p>
           <div className="role"><h2>My Role</h2><p>{p.myRole}</p></div>
+          <dl className="meta">
+            <dt>Tags</dt><dd>{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</dd>
+            <dt>Tech stack</dt><dd>{p.techStack.map((t) => <span className="chip" key={t}>{t}</span>)}</dd>
+          </dl>
           <div className="buttons">
-            {p.links.live && <a className="btn" href={p.links.live}>▶ Live demo</a>}
-            {p.links.repo && <a className="btn" href={p.links.repo}>Repo</a>}
-            {p.links.video && <a className="btn" href={`https://youtu.be/${p.links.video}`}>Video</a>}
+            {p.links.live && <a className="btn" href={p.links.live} target="_blank" rel="noreferrer">▶ Live demo</a>}
+            {p.links.repo && <a className="btn" href={p.links.repo} target="_blank" rel="noreferrer">Repo</a>}
+            {p.links.video && <a className="btn" href={`https://www.youtube.com/watch?v=${p.links.video}`} target="_blank" rel="noreferrer">Video</a>}
           </div>
         </div>
       </header>
 
-      <section aria-labelledby="h-eps">
-        <h2 id="h-eps">Episodes</h2>
-        {p.episodes.map((ep) => (
-          <div key={ep.title}>
-            <h3>{ep.title}</h3>
-            <ol>{ep.panels.map((pn, k) => <li key={k}>{pn.caption}{pn.speech && ` “${pn.speech}”`}</li>)}</ol>
-          </div>
-        ))}
+      <section className="episodes" aria-labelledby="h-eps">
+        <h2 id="h-eps">The Build Story</h2>
+        {p.episodes.map((ep, k) => <Comic key={ep.title} episode={ep} index={k} color={p.color} />)}
       </section>
 
-      <article id="behind-the-scenes" className="bts" aria-labelledby="h-bts">
+      <Demo p={p} />
+
+      <article id="behind-the-scenes" className="bts" aria-labelledby="h-bts" tabIndex={-1}>
         <h2 id="h-bts">Behind the Scenes</h2>
-        <h3>Problem</h3><p>{bts.problem}</p>
+        <h3>The problem</h3><p>{bts.problem}</p>
         <h3>Approach</h3><p>{bts.approach}</p>
-        <h3>Iterations</h3><ul>{bts.iterations.map((t, k) => <li key={k}>{t}</li>)}</ul>
-        <h3>Technical details</h3><ReactMarkdown remarkPlugins={[remarkGfm]}>{bts.technicalDetails}</ReactMarkdown>
+        <h3>Iterations &amp; failures</h3><ol>{bts.iterations.map((t, k) => <li key={k}>{t}</li>)}</ol>
+        <h3>Technical details</h3><Markdown>{bts.technicalDetails}</Markdown>
         <h3>Results</h3><p>{bts.results}</p>
         <h3>Next steps</h3><p>{bts.nextSteps}</p>
         <h3>Team credits</h3><p>{p.teamCredits}</p>
         {p.credits && <><h3>Asset credits</h3><p>{p.credits}</p></>}
       </article>
 
+      <Gallery items={p.gallery} />
+
       <nav className="prevnext" aria-label="Other fighters">
-        <Link to={`/project/${prev.id}`}>← {prev.name}</Link>
-        <Link to="/">Back to Select</Link>
-        <Link to={`/project/${next.id}`}>{next.name} →</Link>
+        <Link className="btn" to={`/project/${prev.id}`}>← {prev.name}</Link>
+        <Link className="btn" to="/">Back to Select</Link>
+        <Link className="btn" to={`/project/${next.id}`}>{next.name} →</Link>
       </nav>
     </main>
   )

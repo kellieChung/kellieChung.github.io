@@ -5,7 +5,7 @@ export const TODO_STATS: Stats = { hardware: 3, software: 3, aiCv: 3, realWorldD
 export const todoEpisodes = (): Episode[] =>
   ['The Problem', 'Nothing Works', 'The Breakthrough', 'Finale'].map((title) => ({
     title,
-    panels: [{ caption: `TODO: panels for "${title}"` }],
+    panels: [1, 2, 3, 4].map((n) => ({ caption: `TODO: "${title}" panel ${n} caption` })),
   }))
 
 export const todoBTS = (): Project['behindTheScenes'] => ({

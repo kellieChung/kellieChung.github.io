@@ -108,3 +108,82 @@ a { color: #1d4ed8; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tile { transform: none; }
 }
+
+/* ---------- Phase 3: project pages ---------- */
+.project { max-width: 900px; }
+.topnav { margin-bottom: 1rem; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; }
+.skip-bts { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; background: var(--accent); }
+.hero { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; align-items: start; }
+.hero-portrait { width: 100%; }
+.hero-name { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.1; margin: .1rem 0 .4rem; }
+.hero-tagline { font-size: 1.1rem; margin: 0 0 .6rem; }
+.role { margin: 1rem 0; box-shadow: 4px 4px 0 var(--ink); }
+.role p { margin: .25rem 0 .5rem; font-size: 1.05rem; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: .4rem .75rem; align-items: start; margin: 0; }
+.meta dt { font-weight: 800; font-size: .9rem; padding-top: .15rem; }
+.meta dd { margin: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.chip { font-size: .85rem; border: 2px solid var(--ink); border-radius: 999px; padding: 0 .55rem; background: #fff; }
+.buttons { flex-wrap: wrap; }
+
+.episodes { margin-top: 2.5rem; }
+.episode { margin-bottom: 2rem; }
+.ep-title { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; }
+.ep-num { font-size: .8rem; font-weight: 900; border: 2.5px solid var(--ink); border-radius: 8px; padding: .1rem .45rem; }
+.comic { list-style: none; padding: .75rem; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(2, 1fr); background: #fff; border: 4px solid var(--ink); border-radius: 6px; }
+.comic-1 { grid-template-columns: 1fr; }
+.comic-3, .comic-5, .comic-6 { grid-template-columns: repeat(3, 1fr); }
+.comic-5 .panel:nth-child(4) { grid-column: span 2; }
+.panel { position: relative; border: 3.5px solid var(--ink); border-radius: 3px 6px 4px 5px; background: var(--paper); display: flex; flex-direction: column; transform: rotate(var(--tilt)); overflow: visible; }
+.panel img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 3px solid var(--ink); }
+.panel-placeholder { aspect-ratio: 16 / 7; display: grid; place-items: center; border-bottom: 3px solid var(--ink); opacity: .55; background-image: repeating-linear-gradient(45deg, rgba(27,27,27,.08) 0 2px, transparent 2px 10px) !important; }
+.panel-placeholder span { font-weight: 900; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.caption { margin: 0; padding: .5rem .65rem; font-size: .95rem; }
+.panel-todo .caption { font-style: italic; color: #555; }
+.speech { position: absolute; top: .6rem; left: .6rem; max-width: 75%; margin: 0; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: .3rem .6rem; font-weight: 700; font-size: .9rem; }
+.speech::after { content: ''; position: absolute; left: 18px; bottom: -10px; border: 8px solid transparent; border-top-color: var(--ink); }
+
+.demo { margin-top: 2rem; }
+.video, .live-embed { position: relative; aspect-ratio: 16 / 9; border: 4px solid var(--ink); border-radius: 12px; overflow: hidden; background: #000; box-shadow: 5px 5px 0 var(--ink); }
+.video iframe, .live-embed iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.video-poster { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
+.video-poster img { width: 100%; height: 100%; object-fit: cover; }
+.video-poster:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+.play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; display: grid; place-items: center; font-size: 2rem; background: var(--accent); border: 4px solid var(--ink); border-radius: 50%; }
+
+/* Behind the Scenes: the serious article */
+.bts { margin-top: 2.5rem; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 1.5rem clamp(1rem, 4vw, 2.5rem); max-width: 72ch; font-size: 1.05rem; line-height: 1.7; scroll-margin-top: 1rem; }
+.bts h2 { margin-top: 0; font-size: 1.8rem; }
+.bts h3 { margin: 1.6rem 0 .4rem; font-size: 1.2rem; border-bottom: 3px solid var(--accent); display: inline-block; }
+.bts p, .bts li { color: #222; }
+.md pre { background: #1e1e24; color: #f3f3f3; padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: .9rem; line-height: 1.5; }
+.md code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+.md :not(pre) > code { background: #f2efe9; padding: .1em .35em; border-radius: 4px; }
+.md img { max-width: 100%; border: 2px solid var(--ink); border-radius: 8px; }
+.md table { border-collapse: collapse; width: 100%; }
+.md th, .md td { border: 1.5px solid #bbb; padding: .35rem .6rem; text-align: left; }
+
+.gallery-section { margin-top: 2.5rem; }
+.gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.gallery button { all: unset; cursor: pointer; display: block; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); }
+.gallery button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.g-caption { font-size: .9rem; margin: .4rem 0 0; }
+.lightbox { border: 4px solid var(--ink); border-radius: 14px; padding: 1rem; max-width: min(1000px, 94vw); background: var(--paper); }
+.lightbox::backdrop { background: rgba(20,20,28,.8); }
+.lightbox figure { margin: 0; }
+.lightbox img { max-width: 100%; max-height: 75vh; display: block; margin: 0 auto; }
+.lightbox figcaption { text-align: center; margin-top: .5rem; }
+.lb-controls { display: flex; justify-content: center; gap: .5rem; margin-top: .75rem; }
+
+.prevnext { flex-wrap: wrap; gap: .5rem; margin: 3rem 0 4rem; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-portrait { width: 150px; }
+  .comic, .comic-3, .comic-5, .comic-6 { grid-template-columns: 1fr; }
+  .comic-5 .panel:nth-child(4) { grid-column: auto; }
+  .skip-bts { left: 1rem; right: 1rem; justify-content: center; }
+  .prevnext { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .panel { transform: none; } }
