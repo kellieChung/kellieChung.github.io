@@ -23,12 +23,18 @@ function YouTube({ id, title }: { id: string; title: string }) {
   )
 }
 
+// A scrollable "browser window" with the live site inside it.
 function LiveEmbed({ url, title }: { url: string; title: string }) {
-  const [show, setShow] = useState(false)
-  return show ? (
-    <div className="live-embed"><iframe src={url} title={title} loading="lazy" /></div>
-  ) : (
-    <button className="btn" onClick={() => setShow(true)}>Load live demo here</button>
+  const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  return (
+    <div className="browser">
+      <div className="browser-bar">
+        <span className="browser-dots" aria-hidden="true"><i /><i /><i /></span>
+        <span className="browser-url">{host}</span>
+        <a className="browser-open" href={url} target="_blank" rel="noreferrer">Open in new tab ↗</a>
+      </div>
+      <iframe src={url} title={title} loading="lazy" />
+    </div>
   )
 }
 
@@ -36,9 +42,10 @@ export default function Demo({ p }: { p: Project }) {
   if (!p.links.video && !p.links.live) return null
   return (
     <section className="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo">Demo</h2>
+      <h2 id="h-demo">{p.links.live ? "Try It Live" : "Demo"}</h2>
+      {p.links.live && <p className="demo-hint">This is the live site: scroll and click around inside the window.</p>}
+      {p.links.live && <LiveEmbed url={p.links.live} title={`${p.name} live site`} />}
       {p.links.video && <YouTube id={p.links.video} title={`${p.name} demo video`} />}
-      {!p.links.video && p.links.live && <LiveEmbed url={p.links.live} title={`${p.name} live demo`} />}
     </section>
   )
 }

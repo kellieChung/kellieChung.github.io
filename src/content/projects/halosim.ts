@@ -4,8 +4,8 @@ import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
 const project: Project = {
   id: 'halosim',
   order: 7,
-  name: 'HaloSim',
-  shortName: "HaloSim",
+  name: 'H.A.L.O.sim',
+  shortName: "H.A.L.O.sim",
   title: 'The Moonwalker',
   team: 'software',
   status: 'complete',

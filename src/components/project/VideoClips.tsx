@@ -7,7 +7,7 @@ function ClipVideo({ clip, vref, tag }: { clip: Clip; vref?: React.Ref<HTMLVideo
     <figure className={`clip${tag ? ` clip-${tag}` : ''}${clip.portrait ? ' clip-portrait' : ''}`}>
       <div className="clip-frame">
         {tag && <span className={`clip-tag tag-${tag}`}>{tag === 'before' ? 'Before' : 'After'}</span>}
-        <video ref={vref} src={clip.src} poster={clip.poster} muted loop playsInline controls preload="none"
+        <video ref={vref} src={clip.src} poster={clip.poster} muted={!clip.audio} loop={!clip.audio} playsInline controls preload="none"
           aria-label={`${tag ? `${tag}: ` : ''}${clip.label}`} />
       </div>
       <figcaption><strong>{clip.label}</strong> {clip.caption}</figcaption>

@@ -11,7 +11,7 @@ export interface Stats {
 
 export interface Panel { image?: string; caption: string; speech?: string }
 export interface Episode { title: string; panels: Panel[] }
-export interface Clip { src: string; poster: string; label: string; caption: string; portrait?: boolean }
+export interface Clip { src: string; poster: string; label: string; caption: string; portrait?: boolean; audio?: boolean }
 export interface Progress { title: string; before: Clip; after: Clip; note?: string }
 export interface GalleryItem { src: string; alt: string; caption: string }
 

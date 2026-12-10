@@ -18,10 +18,13 @@ const project: Project = {
   techStack: ['TODO'],
   portrait: '/art/lodestar-sticker.webp',
   color: '#a0e7e5',
-  links: {  },
+  links: { live: 'https://lodestarplanner.com' },
   episodes: todoEpisodes(),
   behindTheScenes: todoBTS(),
   gallery: [],
+  clips: [
+    { src: '/video/lodestar/promo.mp4', poster: '/video/lodestar/promo.jpg', label: 'Promo video', caption: 'The Lodestar promo video (with sound).', audio: true },
+  ],
 }
 
 export default project

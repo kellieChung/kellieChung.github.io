@@ -474,3 +474,18 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .clip-portrait { grid-row: span 2; }
 .clip-portrait .clip-frame { max-height: none; }
 @media (max-width: 700px) { .clips-grid:has(.clip-portrait) { grid-template-columns: 1fr; } .clip-portrait .clip-frame { max-height: 70vh; } .clip-portrait { grid-row: auto; } }
+
+/* ---------- Live site embed ---------- */
+.demo { margin-top: 2.5rem; }
+.demo-hint { margin: -.4rem 0 .9rem; font-family: var(--font-display); font-weight: 600; color: #6b4a3f; }
+.browser { border: 4px solid var(--outline); border-radius: 14px; overflow: hidden; background: var(--cream); box-shadow: 0 6px 0 var(--outline); }
+.browser-bar { display: flex; align-items: center; gap: .75rem; padding: .5rem .8rem; background: var(--wood); border-bottom: 4px solid var(--outline); }
+.browser-dots { display: flex; gap: .35rem; }
+.browser-dots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--outline); background: var(--red); }
+.browser-dots i:nth-child(2) { background: var(--butter); }
+.browser-dots i:nth-child(3) { background: var(--mint); }
+.browser-url { flex: 1; min-width: 0; padding: .1rem .8rem; font: 600 .95rem var(--font-body); background: var(--cream); border: 2.5px solid var(--outline); border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser-open { flex: none; font: 700 .9rem var(--font-display); color: var(--text); text-decoration: none; }
+.browser-open:hover { text-decoration: underline; }
+.browser iframe { display: block; width: 100%; height: min(80vh, 820px); border: 0; background: #fff; }
+@media (max-width: 640px) { .browser-dots { display: none; } .browser iframe { height: 75vh; } }
