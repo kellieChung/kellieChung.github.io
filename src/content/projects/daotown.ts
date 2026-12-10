@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'daotown',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'live',
   tagline: 'A student hub platform for Davidson Academy Online.',
   specialMove: 'Student Hub Summon',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 1, software: 5, aiCv: 1, realWorldData: 3, difficulty: 4 },
   myRole: 'Sole developer. I designed and built DAOtown end to end: the pixel-art town interface, async events and the Blitz Cup chess tournament (scheduling, live games, bracket and round robin), the Idea Board, the Town Square forum, the Arcade with its browser games and cross-game leaderboard, The Bulletin, and the Town Map.',
   teamCredits: 'Solo project.',
   tags: ['web app', 'community'],

@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'halosim',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'complete',
   tagline: 'A web-based Lunar Landing Site Navigator: could a lander survive at this south-pole site?',
   specialMove: 'Sunlight & Earth-Link Forecast',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 1, software: 5, aiCv: 1, realWorldData: 5, difficulty: 5 },
   myRole: "Developer on our two-person NASA Space Apps Challenge 2026 team. My partner and I parsed NASA LOLA and SPICE data and mapped out the simulation together; I built the simulation that models Sun and Earth visibility at Artemis III candidate landing sites, plus a gamified Moon Base mode to teach younger students.",
   teamCredits: 'Code: Kellie Chung (with Claude). Scientific verification and art: my teammate.',
   tags: ['NASA Space Apps 2026', '3D', 'space'],

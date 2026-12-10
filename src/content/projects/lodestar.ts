@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'lodestar',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'beta',
   tagline: 'A student planner that auto-syncs with Canvas.',
   specialMove: 'Canvas Auto-Sync',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 1, software: 5, aiCv: 4, realWorldData: 4, difficulty: 5 },
   myRole: 'Solo developer. I designed the application architecture and built the Canvas integration (through a Chrome extension), the database and assignment management, LLM integration for announcement analysis, and the prioritization system, which I developed and revised over time.',
   teamCredits: 'Solo project.',
   tags: ['web app', 'productivity'],

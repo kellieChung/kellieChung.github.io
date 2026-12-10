@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'bobo-butler',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'complete',
   tagline: 'A 3D-printed desk organizer with a tiny messaging device, built as a gift in under 24 hours.',
   specialMove: '24-Hour Build',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 4, software: 3, aiCv: 1, realWorldData: 1, difficulty: 3 },
   myRole: 'TODO',
   teamCredits: 'TODO',
   tags: ['3D printing', 'Raspberry Pi Pico', 'speed build'],

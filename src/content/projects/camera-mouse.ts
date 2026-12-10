@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'camera-mouse',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'complete',
   tagline: 'A desktop app that turns your webcam into a mouse: hand gestures move the cursor, click, drag, scroll and control media and volume.',
   specialMove: 'Hand-Tracking Cursor',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 1, software: 4, aiCv: 5, realWorldData: 4, difficulty: 4 },
   myRole: 'Solo developer. I designed and built the whole app: hand tracking, the gesture recognition rules, cursor mapping and smoothing, and the OS integrations for clicking, scrolling, media keys and volume.',
   teamCredits: 'Solo project.',
   tags: ['computer vision', 'hand tracking', 'desktop app'],

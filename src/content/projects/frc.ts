@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'frc',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'complete',
   tagline: 'Shoot-on-the-move using pose estimation: the core algorithm behind a regional win in the REBUILT season.',
   specialMove: 'Velocity-Compensated Shot',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 4, software: 5, aiCv: 4, realWorldData: 5, difficulty: 5 },
   myRole: 'Lead programmer for FRC Team 987, The Highrollers. I led software development for the competition robot in C++ with WPILib: designing, programming and debugging robot systems. I developed the pose-estimation and shoot-on-the-move systems, using mathematical transformations and coordinate geometry to improve localization and autonomous performance. It was a team effort: a mentor helped with the shoot-on-the-move framework, and much of the rest of the robot code was written by mentors and teammates.',
   teamCredits: 'FRC Team 987, The Highrollers: mentors and teammates. TODO: names to credit, if any.',
   tags: ['FRC', 'robotics', 'pose estimation'],

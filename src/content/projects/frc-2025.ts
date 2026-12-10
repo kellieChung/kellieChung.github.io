@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS } from '../defaults'
+import { todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'frc-2025',
@@ -11,7 +11,7 @@ const project: Project = {
   status: 'complete',
   tagline: 'TODO: one-line summary of the 2025 robot and what it did.',
   specialMove: 'TODO: special move name',
-  stats: { ...TODO_STATS },
+  stats: { hardware: 5, software: 3, aiCv: 2, realWorldData: 4, difficulty: 4 },
   myRole: 'Team member on FRC Team 987, The Highrollers. I contributed to programming, building, designing and testing the robot.',
   teamCredits: 'FRC Team 987, The Highrollers. TODO: names to credit, if any.',
   tags: ['FRC', 'robotics'],
