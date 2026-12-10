@@ -430,3 +430,42 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
   .compare { grid-template-columns: 1fr; }
   .compare-arrow { margin: -.25rem auto; transform: rotate(90deg); }
 }
+
+/* ---------- Project page: fighter profile ---------- */
+.page-project { max-width: 1280px; }
+.project .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.75rem; align-items: stretch; margin-top: .5rem; }
+.hero-stage { min-height: 560px; }
+.hero-stage .stage-inner { justify-content: flex-end; padding: 2rem 1rem 2.25rem; }
+.hero-stage .stage-portrait, .hero-stage .stage-portrait:has(.portrait-img) { width: min(88%, 460px); }
+.hero-stage .nameplate { margin-top: -.5rem; padding: .35rem 2rem .6rem; }
+.hero-stage .np-name { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.hero-stage .np-title { font-size: .9rem; }
+.hero-bob { animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+.project .hero-info { padding: .6rem 1.4rem 1.2rem; }
+.p1-banner { display: inline-flex; align-items: center; gap: .6rem; margin: .2rem 0 .7rem; font: 700 1.05rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--red);
+  animation: blink 1.6s steps(2, jump-none) infinite; }
+.p1-banner span { padding: 0 .55rem; color: var(--cream); background: var(--red); border: 2.5px solid var(--outline); border-radius: 8px; animation: none; }
+@keyframes blink { 50% { opacity: .55; } }
+.project .hero-tagline { font-size: 1.2rem; }
+.project .hero-info .stats { grid-template-columns: 1fr 1fr; margin: .8rem 0; }
+.project .hero-info .stat { grid-template-columns: 7.5rem 1fr; }
+.project .role { margin: 1rem 0; padding: .3rem .8rem .5rem; }
+
+/* sparkles */
+.sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.spk { position: absolute; width: calc(26px * var(--s)); aspect-ratio: 1; translate: -50% -50%; background: #fff;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 6px #fff); animation: twinkle 2.8s ease-in-out infinite; }
+.spk-dot { clip-path: circle(30%); background: var(--butter); }
+@keyframes twinkle { 0%, 100% { opacity: 0; scale: .3; rotate: 0deg; } 45% { opacity: 1; scale: 1; rotate: 45deg; } }
+@media (prefers-reduced-motion: reduce) { .spk, .hero-bob, .p1-banner { animation: none; } .spk { opacity: .8; } }
+
+/* wider sections on the wide page */
+.project .compare { gap: 1.25rem; }
+.project .bts { max-width: 920px; margin-left: auto; margin-right: auto; }
+@media (max-width: 860px) {
+  .project .hero { grid-template-columns: 1fr; }
+  .hero-stage { min-height: 400px; }
+  .project .hero-info .stats { grid-template-columns: 1fr; }
+}

@@ -4,6 +4,8 @@ import { getProject, projects } from '../content'
 import StatusBadge from '../components/StatusBadge'
 import TeamBadge from '../components/TeamBadge'
 import Portrait from '../components/select/Portrait'
+import StatBars from '../components/select/StatBars'
+import Sparkles from '../components/Sparkles'
 import Comic from '../components/project/Comic'
 import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
@@ -27,27 +29,37 @@ export default function ProjectPage() {
   const bts = p.behindTheScenes
 
   return (
-    <main className="page project" style={{ ['--accent' as string]: p.color }}>
+    <main className="page page-project project" style={{ ['--accent' as string]: p.color }}>
       <nav className="topnav" aria-label="Project navigation">
         <Link className="btn" to="/"><img className="arrow" src="/ui/arrow-left.png" alt="" /> Back to Select</Link>
       </nav>
       <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes <img className="arrow arrow-down" src="/ui/arrow-down.png" alt="" /></a>
 
       <header className="hero">
-        <div className="hero-portrait"><Portrait p={p} /></div>
-        <div className="hero-info">
-          <p className="preview-title">{p.title}</p>
-          <h1 className="hero-name">{p.name}</h1>
+        <div className="stage hero-stage" style={{ ['--accent' as string]: p.color }}>
+          <div className="sunburst" aria-hidden="true" />
+          <Sparkles />
+          <div className="stage-inner">
+            <div className="stage-portrait hero-bob"><Portrait p={p} /></div>
+            <div className="nameplate">
+              <p className="np-title">{p.title}</p>
+              <h1 className="np-name">{p.name}</h1>
+            </div>
+          </div>
+        </div>
+        <div className="hero-info frame-card">
+          <p className="p1-banner"><span>Player 1</span> Fighter selected!</p>
           <p className="hero-tagline">{p.tagline}</p>
           <div className="badges"><TeamBadge team={p.team} /> <StatusBadge status={p.status} /></div>
           <p className="special"><span>Special Move</span> {p.specialMove}</p>
-          <div className="role frame-card"><h2>My Role</h2><p>{p.myRole}</p></div>
+          <StatBars stats={p.stats} color={p.color} />
+          <div className="role frame-cream"><h2>My Role</h2><p>{p.myRole}</p></div>
           <dl className="meta">
             <dt>Tags</dt><dd>{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</dd>
             <dt>Tech stack</dt><dd>{p.techStack.map((t) => <span className="chip" key={t}>{t}</span>)}</dd>
           </dl>
           <div className="buttons">
-            {p.links.live && <a className="btn" href={p.links.live} target="_blank" rel="noreferrer">▶ Live demo</a>}
+            {p.links.live && <a className="btn btn-primary" href={p.links.live} target="_blank" rel="noreferrer">▶ Live demo</a>}
             {p.links.repo && <a className="btn" href={p.links.repo} target="_blank" rel="noreferrer">Repo</a>}
             {p.links.video && <a className="btn" href={`https://www.youtube.com/watch?v=${p.links.video}`} target="_blank" rel="noreferrer">Video</a>}
           </div>
