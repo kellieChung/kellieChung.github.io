@@ -6,6 +6,7 @@ import TeamBadge from '../components/TeamBadge'
 import Portrait from '../components/select/Portrait'
 import Comic from '../components/project/Comic'
 import Demo from '../components/project/Demo'
+import VideoClips from '../components/project/VideoClips'
 import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
 
@@ -52,6 +53,8 @@ export default function ProjectPage() {
           </div>
         </div>
       </header>
+
+      <VideoClips p={p} />
 
       <section className="episodes" aria-labelledby="h-eps">
         <h2 id="h-eps">The Build Story</h2>

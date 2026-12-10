@@ -22,6 +22,14 @@ const project: Project = {
   episodes: todoEpisodes(),
   behindTheScenes: todoBTS(),
   gallery: [],
+  progress: {
+    title: 'Climb: early build vs. competition robot',
+    before: { src: '/video/frc/before.mp4', poster: '/video/frc/before.jpg', label: 'Early build', caption: 'An early, unbumpered version of the robot testing the climb on the practice rungs. TODO: date / what changed.' },
+    after: { src: '/video/frc/after.mp4', poster: '/video/frc/after.jpg', label: 'Competition robot', caption: 'The finished competition robot running the climb in the practice field. TODO: date.' },
+  },
+  clips: [
+    { src: '/video/frc/shooting.mp4', poster: '/video/frc/shooting.jpg', label: 'Shooting', caption: 'The robot shooting balls into the hub in the practice field. TODO: is this shoot-on-the-move?' },
+  ],
 }
 
 export default project

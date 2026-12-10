@@ -11,6 +11,8 @@ export interface Stats {
 
 export interface Panel { image?: string; caption: string; speech?: string }
 export interface Episode { title: string; panels: Panel[] }
+export interface Clip { src: string; poster: string; label: string; caption: string }
+export interface Progress { title: string; before: Clip; after: Clip; note?: string }
 export interface GalleryItem { src: string; alt: string; caption: string }
 
 export interface Project {
@@ -41,6 +43,8 @@ export interface Project {
     nextSteps: string
   }
   gallery: GalleryItem[]
+  progress?: Progress // before-vs-after video comparison
+  clips?: Clip[] // short silent clips of the build in action
   credits?: string
 }
 
