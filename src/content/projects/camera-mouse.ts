@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
+import { TODO_STATS, todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'camera-mouse',
@@ -19,7 +19,7 @@ const project: Project = {
   portrait: '/art/cam-mouse-sticker.webp',
   color: '#bde0fe',
   links: {  },
-  episodes: todoEpisodes(),
+  episodes: [],
   behindTheScenes: todoBTS(),
   gallery: [],
 }

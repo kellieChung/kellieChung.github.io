@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
+import { TODO_STATS, todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'daotown',
@@ -19,7 +19,7 @@ const project: Project = {
   portrait: '/art/daotown-sticker.webp',
   color: '#ffc8dd',
   links: {  },
-  episodes: todoEpisodes(),
+  episodes: [],
   behindTheScenes: todoBTS(),
   gallery: [],
 }

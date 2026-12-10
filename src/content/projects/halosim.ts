@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
+import { TODO_STATS, todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'halosim',
@@ -12,14 +12,14 @@ const project: Project = {
   tagline: 'A web-based Lunar Landing Site Navigator: could a lander survive at this south-pole site?',
   specialMove: 'Sunlight & Earth-Link Forecast',
   stats: { ...TODO_STATS },
-  myRole: 'Programmer for our NASA Space Apps Challenge 2026 team: I did all of the coding, working with Claude as an AI coding assistant. My teammate mainly handled scientific verification and art.',
+  myRole: "Developer on our two-person NASA Space Apps Challenge 2026 team. My partner and I parsed NASA LOLA and SPICE data and mapped out the simulation together; I built the simulation that models Sun and Earth visibility at Artemis III candidate landing sites, plus a gamified Moon Base mode to teach younger students.",
   teamCredits: 'Code: Kellie Chung (with Claude). Scientific verification and art: my teammate.',
   tags: ['NASA Space Apps 2026', '3D', 'space'],
-  techStack: ['TODO'],
+  techStack: ['TypeScript', 'Three.js', 'Vite', 'Python', 'NumPy', 'SpiceyPy', 'rasterio'],
   portrait: '/art/halosim-sticker.webp',
   color: '#ffd6a5',
-  links: { live: 'https://halosim.vercel.app' },
-  episodes: todoEpisodes(),
+  links: { live: 'https://halosim.vercel.app', repo: 'https://github.com/kellieChung/lunar-landing-challenge' },
+  episodes: [],
   behindTheScenes: {
     ...todoBTS(),
     problem: 'Judging whether a lander could survive at a candidate site near the Moon\'s south pole: when is sunlight available for power, and when is there contact with Earth?',

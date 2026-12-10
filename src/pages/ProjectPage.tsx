@@ -6,7 +6,6 @@ import TeamBadge from '../components/TeamBadge'
 import Portrait from '../components/select/Portrait'
 import StatBars from '../components/select/StatBars'
 import Sparkles from '../components/Sparkles'
-import Comic from '../components/project/Comic'
 import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
 import Gallery from '../components/project/Gallery'
@@ -70,10 +69,6 @@ export default function ProjectPage() {
 
       <Demo p={p} />
 
-      {p.episodes.length > 0 && <section className="episodes" aria-labelledby="h-eps">
-        <h2 id="h-eps">The Build Story</h2>
-        {p.episodes.map((ep, k) => <Comic key={ep.title} episode={ep} index={k} color={p.color} />)}
-      </section>}
 
 
       <article id="behind-the-scenes" className="bts frame-card" aria-labelledby="h-bts" tabIndex={-1}>
