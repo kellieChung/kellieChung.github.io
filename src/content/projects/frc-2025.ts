@@ -12,7 +12,7 @@ const project: Project = {
   tagline: 'TODO: one-line summary of the 2025 robot and what it did.',
   specialMove: 'TODO: special move name',
   stats: { ...TODO_STATS },
-  myRole: 'TODO: my role on FRC Team 987, The Highrollers, in the 2025 season.',
+  myRole: 'Team member on FRC Team 987, The Highrollers. I contributed to programming, building, designing and testing the robot.',
   teamCredits: 'FRC Team 987, The Highrollers. TODO: names to credit, if any.',
   tags: ['FRC', 'robotics'],
   techStack: ['TODO'],
