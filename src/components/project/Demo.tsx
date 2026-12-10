@@ -39,12 +39,13 @@ function LiveEmbed({ url, title }: { url: string; title: string }) {
 }
 
 export default function Demo({ p }: { p: Project }) {
-  if (!p.links.video && !p.links.live) return null
+  const live = p.liveEmbed === false ? undefined : p.links.live
+  if (!p.links.video && !live) return null
   return (
     <section className="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo">{p.links.live ? "Try It Live" : "Demo"}</h2>
-      {p.links.live && <p className="demo-hint">This is the live site: scroll and click around inside the window.</p>}
-      {p.links.live && <LiveEmbed url={p.links.live} title={`${p.name} live site`} />}
+      <h2 id="h-demo">{live ? "Try It Live" : "Demo"}</h2>
+      {live && <p className="demo-hint">This is the live site: scroll and click around inside the window.</p>}
+      {live && <LiveEmbed url={live} title={`${p.name} live site`} />}
       {p.links.video && <YouTube id={p.links.video} title={`${p.name} demo video`} />}
     </section>
   )

@@ -18,10 +18,11 @@ const project: Project = {
   techStack: ['TODO'],
   portrait: '/art/cam-mouse-sticker.webp',
   color: '#bde0fe',
-  links: {  },
+  links: { repo: 'https://github.com/kellieChung/gesture-control-computer-interface' },
   episodes: [],
   behindTheScenes: todoBTS(),
   gallery: [],
+  interactive: 'gesture-mouse',
 }
 
 export default project

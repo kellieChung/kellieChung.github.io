@@ -8,7 +8,7 @@ const project: Project = {
   shortName: "DAOtown",
   title: 'The Mayor',
   team: 'software',
-  status: 'demo',
+  status: 'live',
   tagline: 'A student hub platform for Davidson Academy Online.',
   specialMove: 'Student Hub Summon',
   stats: { ...TODO_STATS },
@@ -18,7 +18,8 @@ const project: Project = {
   techStack: ['TypeScript', 'React', 'Vite', 'React Router', 'Firebase Realtime Database', 'chess.js', 'Vercel'],
   portrait: '/art/daotown-sticker.webp',
   color: '#ffc8dd',
-  links: {  },
+  links: { live: 'https://daotown.vercel.app' },
+  liveEmbed: false, // the live site shows real student names
   episodes: [],
   behindTheScenes: {
     ...todoBTS(),

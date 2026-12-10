@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getProject, projects } from '../content'
 import StatusBadge from '../components/StatusBadge'
@@ -10,6 +10,8 @@ import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
 import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
+
+const GestureDemo = lazy(() => import('../components/project/GestureDemo'))
 
 export default function ProjectPage() {
   const { id } = useParams()
@@ -66,6 +68,8 @@ export default function ProjectPage() {
       </header>
 
       <VideoClips p={p} />
+
+      {p.interactive === 'gesture-mouse' && <Suspense fallback={null}><GestureDemo /></Suspense>}
 
       <Demo p={p} />
 

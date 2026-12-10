@@ -492,3 +492,39 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .gallery-note { display: flex; align-items: center; gap: .6rem; margin: -.3rem 0 1rem; font-weight: 600; color: #6b4a3f; }
 .redact-swatch { flex: none; width: 46px; height: 18px; border: 2px dashed #bf1a26; border-radius: 4px;
   background: repeating-linear-gradient(45deg, rgba(217, 38, 51, .55) 0 2.5px, rgba(140, 140, 140, .45) 2.5px 9px); }
+.badge-live { background: var(--mint); }
+
+/* ---------- Gesture playground (camera mouse) ---------- */
+.gesture { margin-top: 2.5rem; }
+.gesture-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1rem; }
+.gesture-cam, .gesture-screen { position: relative; aspect-ratio: 16 / 9; border: 4px solid var(--outline); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 0 var(--outline); }
+.gesture-cam { background: #1f1714; }
+.gesture-cam canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gesture-overlay { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: .6rem; padding: 1rem; text-align: center; color: var(--cream);
+  background: radial-gradient(circle, rgba(61, 38, 32, .7), rgba(31, 23, 20, .95)); font-family: var(--font-display); font-weight: 600; }
+.gesture-error { max-width: 32ch; margin: 0; color: var(--butter); }
+.gesture-mode, .gesture-action { position: absolute; top: .6rem; padding: 0 .7rem; font: 700 .9rem/1.8 var(--font-display); letter-spacing: .06em; border: 2.5px solid var(--outline); border-radius: 999px; }
+.gesture-mode { left: .6rem; background: var(--mint); }
+.mode-SCROLL { background: var(--sky); } .mode-VOLUME { background: var(--lilac); } .mode-PLAYPAUSE { background: var(--butter); }
+.mode-PREVIOUSNEXT { background: var(--blush); } .mode-NOHAND { background: var(--cream); }
+.gesture-action { right: .6rem; background: var(--red); color: #fff; }
+.gesture-screen { background: linear-gradient(160deg, #fffdf2, var(--sky)); }
+.gs-targets { position: absolute; top: 8%; left: 5%; display: flex; gap: 4%; width: 52%; }
+.gs-target { flex: 1; min-width: 0; padding: .4rem 0; font: 700 .85rem var(--font-display); background: var(--cream); border: 3px solid var(--outline); border-radius: 10px; box-shadow: 0 4px 0 var(--outline); }
+.gs-target.hit { background: var(--mint); }
+.gs-note { position: absolute; left: 5%; top: 42%; width: 30%; padding: .5rem; font: 700 .8rem/1.3 var(--font-display); text-align: center; background: var(--butter); border: 3px solid var(--outline); border-radius: 6px; rotate: -3deg; box-shadow: 0 4px 0 rgba(151, 81, 62, .4); }
+.gs-list { position: absolute; right: 5%; top: 8%; width: 32%; height: 62%; overflow-y: auto; padding: 0 .5rem; background: #fff; border: 3px solid var(--outline); border-radius: 10px; font-size: .8rem; }
+.gs-list p { margin: .3rem 0; padding-bottom: .3rem; border-bottom: 1px dashed #d8b9a8; }
+.gs-player { position: absolute; left: 5%; right: 5%; bottom: 6%; display: flex; align-items: center; gap: .6rem; padding: .35rem .7rem; background: var(--cream); border: 3px solid var(--outline); border-radius: 999px; font-size: .85rem; font-weight: 700; }
+.gs-play { width: 1.6rem; text-align: center; color: var(--red); }
+.gs-track { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs-vol { width: 28%; height: 12px; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; background: #fff; }
+.gs-vol i { display: block; height: 100%; background: var(--lilac); transition: width .1s; }
+.gs-menu { position: absolute; z-index: 2; padding: .3rem .6rem; font-size: .8rem; font-weight: 700; background: #fff; border: 2.5px solid var(--outline); border-radius: 8px; box-shadow: 0 4px 0 var(--outline); }
+.gs-cursor { position: absolute; z-index: 3; width: 26px; height: 26px; margin: -4px 0 0 -4px; pointer-events: none; background: url('/ui/cursor.png') top left / contain no-repeat; transition: transform .1s; }
+.gs-cursor[data-drag='true'] { background-image: url('/ui/cursor-click.png'); transform: scale(1.15); }
+.gesture-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .5rem 1rem; margin: 1rem 0 0; }
+.gesture-legend div { padding: .4rem .7rem; background: var(--cream); border: 2.5px solid var(--outline); border-radius: 10px; }
+.gesture-legend dt { font: 700 .9rem var(--font-display); }
+.gesture-legend dd { margin: 0; font-size: .88rem; }
+@media (max-width: 760px) { .gesture-grid { grid-template-columns: 1fr; } }
