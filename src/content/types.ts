@@ -43,6 +43,7 @@ export interface Project {
     nextSteps: string
   }
   gallery: GalleryItem[]
+  galleryNote?: string // shown above the gallery, e.g. a privacy note
   progress?: Progress // before-vs-after video comparison
   clips?: Clip[] // short silent clips of the build in action
   credits?: string

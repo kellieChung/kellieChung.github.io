@@ -489,3 +489,6 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .browser-open:hover { text-decoration: underline; }
 .browser iframe { display: block; width: 100%; height: min(80vh, 820px); border: 0; background: #fff; }
 @media (max-width: 640px) { .browser-dots { display: none; } .browser iframe { height: 75vh; } }
+.gallery-note { display: flex; align-items: center; gap: .6rem; margin: -.3rem 0 1rem; font-weight: 600; color: #6b4a3f; }
+.redact-swatch { flex: none; width: 46px; height: 18px; border: 2px dashed #bf1a26; border-radius: 4px;
+  background: repeating-linear-gradient(45deg, rgba(217, 38, 51, .55) 0 2.5px, rgba(140, 140, 140, .45) 2.5px 9px); }

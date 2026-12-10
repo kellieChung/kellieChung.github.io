@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GalleryItem } from '../../content/types'
 
-export default function Gallery({ items }: { items: GalleryItem[] }) {
+export default function Gallery({ items, note }: { items: GalleryItem[]; note?: string }) {
   const [open, setOpen] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const lastTrigger = useRef<HTMLButtonElement | null>(null)
@@ -23,6 +23,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
   return (
     <section className="gallery-section" aria-labelledby="h-gallery">
       <h2 id="h-gallery">Gallery</h2>
+      {note && <p className="gallery-note"><span className="redact-swatch" aria-hidden="true" /> {note}</p>}
       <ul className="gallery">
         {items.map((g, i) => (
           <li key={g.src}>

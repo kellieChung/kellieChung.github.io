@@ -69,6 +69,8 @@ export default function ProjectPage() {
 
       <Demo p={p} />
 
+      <Gallery items={p.gallery} note={p.galleryNote} />
+
 
 
       <article id="behind-the-scenes" className="bts frame-card" aria-labelledby="h-bts" tabIndex={-1}>
@@ -83,7 +85,6 @@ export default function ProjectPage() {
         {p.credits && <><h3>Asset credits</h3><p>{p.credits}</p></>}
       </article>
 
-      <Gallery items={p.gallery} />
 
       <nav className="prevnext" aria-label="Other fighters">
         <Link className="btn" to={`/project/${prev.id}`}><img className="arrow" src="/ui/arrow-left.png" alt="" /> {prev.name}</Link>
