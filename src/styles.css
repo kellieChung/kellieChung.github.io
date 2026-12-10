@@ -469,3 +469,8 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
   .hero-stage { min-height: 400px; }
   .project .hero-info .stats { grid-template-columns: 1fr; }
 }
+.clip-portrait .clip-frame { aspect-ratio: 9 / 16; max-height: 640px; margin: 0 auto; }
+.clips-grid:has(.clip-portrait) { grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); }
+.clip-portrait { grid-row: span 2; }
+.clip-portrait .clip-frame { max-height: none; }
+@media (max-width: 700px) { .clips-grid:has(.clip-portrait) { grid-template-columns: 1fr; } .clip-portrait .clip-frame { max-height: 70vh; } .clip-portrait { grid-row: auto; } }

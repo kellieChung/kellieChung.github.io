@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
+import { TODO_STATS, todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'frc-2025',
@@ -19,9 +19,14 @@ const project: Project = {
   portrait: '/art/frc2025-sticker.webp',
   color: '#c8b6ff',
   links: {  },
-  episodes: todoEpisodes(),
+  episodes: [],
   behindTheScenes: todoBTS(),
   gallery: [],
+  clips: [
+    { src: '/video/frc2025/scoring-climb.mp4', poster: '/video/frc2025/scoring-climb.jpg', label: 'Scoring and climbing', caption: 'A practice run: driving and scoring, then lining up on the cage to climb.', portrait: true },
+    { src: '/video/frc2025/reef.mp4', poster: '/video/frc2025/reef.jpg', label: 'Scoring on the reef', caption: 'The robot placing coral on the reef in the practice field.' },
+    { src: '/video/frc2025/practice.mp4', poster: '/video/frc2025/practice.jpg', label: 'Practice field', caption: 'Robots running on the practice field around the reef.' },
+  ],
 }
 
 export default project

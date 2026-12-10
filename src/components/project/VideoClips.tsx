@@ -4,7 +4,7 @@ import type { Clip, Project } from '../../content/types'
 // Silent looping clips: poster first (preload none), native controls.
 function ClipVideo({ clip, vref, tag }: { clip: Clip; vref?: React.Ref<HTMLVideoElement>; tag?: 'before' | 'after' }) {
   return (
-    <figure className={`clip${tag ? ` clip-${tag}` : ''}`}>
+    <figure className={`clip${tag ? ` clip-${tag}` : ''}${clip.portrait ? ' clip-portrait' : ''}`}>
       <div className="clip-frame">
         {tag && <span className={`clip-tag tag-${tag}`}>{tag === 'before' ? 'Before' : 'After'}</span>}
         <video ref={vref} src={clip.src} poster={clip.poster} muted loop playsInline controls preload="none"
