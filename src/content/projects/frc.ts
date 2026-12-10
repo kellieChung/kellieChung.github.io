@@ -1,5 +1,5 @@
 import type { Project } from '../types'
-import { TODO_STATS, todoBTS, todoEpisodes } from '../defaults'
+import { TODO_STATS, todoBTS } from '../defaults'
 
 const project: Project = {
   id: 'frc',
@@ -19,16 +19,16 @@ const project: Project = {
   portrait: '/art/frc-sticker.webp',
   color: '#ffb3c6',
   links: {  },
-  episodes: todoEpisodes(),
+  episodes: [],
   behindTheScenes: todoBTS(),
   gallery: [],
   progress: {
     title: 'Climb: early build vs. competition robot',
-    before: { src: '/video/frc/before.mp4', poster: '/video/frc/before.jpg', label: 'Early build', caption: 'An early, unbumpered version of the robot testing the climb on the practice rungs. TODO: date / what changed.' },
-    after: { src: '/video/frc/after.mp4', poster: '/video/frc/after.jpg', label: 'Competition robot', caption: 'The finished competition robot running the climb in the practice field. TODO: date.' },
+    before: { src: '/video/frc/before.mp4', poster: '/video/frc/before.jpg', label: 'Early build', caption: 'An early, unbumpered version of the robot testing the climb on the practice rungs.' },
+    after: { src: '/video/frc/after.mp4', poster: '/video/frc/after.jpg', label: 'Competition robot', caption: 'The finished competition robot running the climb in the practice field.' },
   },
   clips: [
-    { src: '/video/frc/shooting.mp4', poster: '/video/frc/shooting.jpg', label: 'Shooting', caption: 'The robot shooting balls into the hub in the practice field. TODO: is this shoot-on-the-move?' },
+    { src: '/video/frc/shooting.mp4', poster: '/video/frc/shooting.jpg', label: 'Shoot-on-the-move', caption: 'The robot shooting into the hub while driving: the velocity-compensated shot in action.' },
   ],
 }
 

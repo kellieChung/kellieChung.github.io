@@ -56,10 +56,10 @@ export default function ProjectPage() {
 
       <VideoClips p={p} />
 
-      <section className="episodes" aria-labelledby="h-eps">
+      {p.episodes.length > 0 && <section className="episodes" aria-labelledby="h-eps">
         <h2 id="h-eps">The Build Story</h2>
         {p.episodes.map((ep, k) => <Comic key={ep.title} episode={ep} index={k} color={p.color} />)}
-      </section>
+      </section>}
 
       <Demo p={p} />
 
