@@ -18,8 +18,7 @@ const project: Project = {
   techStack: ['TypeScript', 'React', 'Vite', 'React Router', 'Firebase Realtime Database', 'chess.js', 'Vercel'],
   portrait: '/art/daotown-sticker.webp',
   color: '#ffc8dd',
-  links: { live: 'https://daotown.vercel.app' },
-  liveEmbed: false, // the live site shows real student names
+  links: {  },
   episodes: [],
   behindTheScenes: {
     ...todoBTS(),
