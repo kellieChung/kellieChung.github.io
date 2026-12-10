@@ -15,7 +15,7 @@ const project: Project = {
   myRole: 'Team member on FRC Team 987, The Highrollers. I contributed to programming, building, designing and testing the robot.',
   teamCredits: 'FRC Team 987, The Highrollers. TODO: names to credit, if any.',
   tags: ['FRC', 'robotics'],
-  techStack: ['TODO'],
+  techStack: ['C++', 'WPILib'],
   portrait: '/art/frc2025-sticker.webp',
   color: '#c8b6ff',
   links: {  },

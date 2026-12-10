@@ -22,6 +22,9 @@ const project: Project = {
   episodes: todoEpisodes(),
   behindTheScenes: todoBTS(),
   gallery: [],
+  clips: [
+    { src: '/video/pong/rally.mp4', poster: '/video/pong/rally.jpg', label: 'Rally', caption: 'Playing Pong on the LED matrix with the two joystick controllers, wired up on a breadboard.' },
+  ],
 }
 
 export default project
