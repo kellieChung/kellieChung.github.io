@@ -4,8 +4,8 @@ import type { Team } from '../content/types'
 import StatusBadge from './StatusBadge'
 
 const teams: { team: Team; label: string }[] = [
-  { team: 'hardware', label: 'Team Hardware' },
-  { team: 'software', label: 'Team Software' },
+  { team: 'hardware', label: 'Hardware builds' },
+  { team: 'software', label: 'Software builds' },
 ]
 
 export default function ProjectList() {
