@@ -59,7 +59,7 @@ export default function BoboDemo() {
       <h2 id="h-bobo">Try the Interface</h2>
       <p className="demo-hint">
         A working mockup of the whole loop. Turn the knob to pick a request and press it to send; then answer as Bobo on the
-        Mac side. The Mac screens match the real app's code; the LCD wording is a mockup.
+        Mac side. The Mac screens match the real app's code.
       </p>
       <div className="bobo-grid">
         <div className="bobo-device">

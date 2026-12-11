@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, useReducedMotion } from 'framer-motion'
-import { lockedSlots, projects } from '../../content'
+import { projects } from '../../content'
 import FighterTile from './FighterTile'
 import PreviewPanel, { isLocked, type Slot } from './PreviewPanel'
 import ReadySplash from './ReadySplash'
@@ -13,7 +13,6 @@ export default function CharacterSelect({ onToggleList }: { onToggleList: () => 
   const rows = useMemo(() => [
     { label: 'Hardware', slots: projects.filter((p) => p.team === 'hardware') as Slot[] },
     { label: 'Software', slots: projects.filter((p) => p.team === 'software') as Slot[] },
-    { label: 'Locked', slots: lockedSlots as Slot[] },
   ], [])
   const start = Math.max(0, rows[0].slots.findIndex((s) => s.id === 'frc'))
   const [pos, setPos] = useState({ r: 0, c: start })
@@ -67,7 +66,7 @@ export default function CharacterSelect({ onToggleList }: { onToggleList: () => 
           <div className="info-wrap"><FighterInfo slot={current} onSelect={() => select(current)} /></div>
         </div>
         <div className="board-wrap">
-          <div className="board" style={{ ['--cols' as string]: Math.max(...rows.map((r) => r.slots.length)) }} role="listbox" aria-label="Choose a project" onKeyDown={onKeyDown}>
+          <div className="board" style={{ ['--cols' as string]: Math.max(...rows.map((r) => r.slots.length)), ['--rows' as string]: rows.length }} role="listbox" aria-label="Choose a project" onKeyDown={onKeyDown}>
             {rows.map((row, r) => (
               <div className={`board-row board-row-${row.label.toLowerCase()}`} role="group" aria-label={row.label} key={row.label}>
                 <span className="board-label" aria-hidden="true">{row.label}</span>

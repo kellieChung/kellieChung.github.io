@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { lockedSlots, projects } from '../content'
+import { projects } from '../content'
 import type { Team } from '../content/types'
 import StatusBadge from './StatusBadge'
 
@@ -26,12 +26,6 @@ export default function ProjectList() {
           </ul>
         </section>
       ))}
-      <section aria-labelledby="h-locked">
-        <h2 id="h-locked">Coming Soon</h2>
-        <ul className="list">
-          {lockedSlots.map((s) => <li key={s.id} className="locked frame-cream">{s.label} (Coming Soon)</li>)}
-        </ul>
-      </section>
     </div>
   )
 }
