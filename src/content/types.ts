@@ -46,7 +46,7 @@ export interface Project {
   galleryNote?: string // shown above the gallery, e.g. a privacy note
   progress?: Progress // before-vs-after video comparison
   liveEmbed?: false // set false to link the live site without embedding it
-  interactive?: 'gesture-mouse' // in-page interactive demo
+  interactive?: 'gesture-mouse' | 'bobo-butler' // in-page interactive demo
   clips?: Clip[] // short silent clips of the build in action
   credits?: string
 }

@@ -12,6 +12,7 @@ import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
 
 const GestureDemo = lazy(() => import('../components/project/GestureDemo'))
+const BoboDemo = lazy(() => import('../components/project/BoboDemo'))
 
 export default function ProjectPage() {
   const { id } = useParams()
@@ -71,6 +72,7 @@ export default function ProjectPage() {
       <VideoClips p={p} />
 
       {p.interactive === 'gesture-mouse' && <Suspense fallback={null}><GestureDemo /></Suspense>}
+      {p.interactive === 'bobo-butler' && <Suspense fallback={null}><BoboDemo /></Suspense>}
 
       <Demo p={p} />
 

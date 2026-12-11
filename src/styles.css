@@ -528,3 +528,54 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .gesture-legend dt { font: 700 .9rem var(--font-display); }
 .gesture-legend dd { margin: 0; font-size: .88rem; }
 @media (max-width: 760px) { .gesture-grid { grid-template-columns: 1fr; } }
+
+/* ---------- BOBO Butler mockup ---------- */
+.bobo { margin-top: 2.5rem; }
+.bobo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.25rem; }
+.bobo-label { margin: 0 0 .5rem; font: 700 .95rem var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: #8a3a22; }
+.bobo-device, .bobo-mac { padding: 1rem; background: var(--cream); border: 4px solid var(--outline); border-radius: 16px; box-shadow: 0 6px 0 var(--outline); }
+.bb-organizer { position: relative; padding: 1.2rem 1rem 3.2rem; background: linear-gradient(#f3d9c6, #e6bfa3); border: 4px solid var(--outline); border-radius: 18px 18px 26px 26px; }
+.bb-lcd { display: grid; gap: .1rem; width: fit-content; margin: 0 auto 1rem; padding: .6rem .8rem; font: 700 1.05rem/1.25 ui-monospace, Menlo, monospace; letter-spacing: .06em; white-space: pre;
+  color: #e8ffe0; background: #2f6d4a; border: 6px solid #1d2b22; border-radius: 6px; box-shadow: inset 0 0 12px rgba(0, 0, 0, .45); text-shadow: 0 0 4px rgba(200, 255, 200, .6); }
+.bb-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.bb-arrow { min-height: 40px; padding: .1rem .6rem .3rem; font-size: 1.2rem; }
+.bb-knob { all: unset; position: relative; width: 74px; height: 74px; border-radius: 50%; cursor: url('/ui/cursor.png') 4 2, pointer;
+  background: repeating-conic-gradient(#3a3a3a 0 6deg, #555 6deg 12deg); border: 4px solid #222; box-shadow: 0 6px 0 #222; transition: rotate .15s ease-out, translate .08s; }
+.bb-knob i { position: absolute; left: 50%; top: 7px; width: 6px; height: 18px; margin-left: -3px; background: var(--butter); border-radius: 3px; }
+.bb-knob.is-pressed { translate: 0 4px; box-shadow: 0 2px 0 #222; }
+.bb-knob:disabled { opacity: .6; cursor: not-allowed; }
+.bb-knob:focus-visible { outline: 3px solid var(--outline); outline-offset: 4px; }
+.bb-slots { position: absolute; left: 1rem; right: 1rem; bottom: .6rem; display: flex; gap: .6rem; }
+.bb-slots span { flex: 1; padding: .15rem; font: 700 .72rem var(--font-display); text-align: center; color: #8a5a44; background: rgba(255, 255, 255, .45); border: 2px dashed #b8694f; border-radius: 8px; }
+.bb-menu { display: flex; flex-wrap: wrap; gap: .35rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.bb-menu li { padding: 0 .6rem; font: 600 .82rem/1.7 var(--font-display); border: 2.5px solid var(--outline); border-radius: 999px; background: #fff; }
+.bb-menu li.on { background: var(--butter); }
+.bb-desktop { position: relative; min-height: 380px; overflow: hidden; border: 4px solid #3b2a24; border-radius: 10px; background: linear-gradient(140deg, #f7c8b8, #c9b6e8 60%, #a8d8e8); }
+.bb-menubar { display: flex; justify-content: space-between; height: 22px; padding: 0 .6rem; font: 600 .75rem/22px system-ui, sans-serif; color: #3b2a24; background: rgba(255, 255, 255, .55); }
+.bb-notif { all: unset; position: absolute; top: 32px; right: 10px; width: min(260px, 85%); display: grid; gap: .1rem; padding: .6rem .8rem; cursor: url('/ui/cursor.png') 4 2, pointer;
+  font: .85rem/1.35 -apple-system, system-ui, sans-serif; color: #2a2a2a; background: rgba(255, 255, 255, .92); border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); animation: slide-in .35s ease-out; }
+.bb-notif-app { font-weight: 700; font-size: .72rem; letter-spacing: .04em; color: #777; }
+.bb-notif small { color: var(--rose, #C9624A); font-weight: 600; }
+.bb-notif:focus-visible { outline: 3px solid #3b2a24; }
+@keyframes slide-in { from { translate: 30px 0; opacity: 0; } }
+.bb-window { position: absolute; left: 50%; top: 34px; width: min(300px, 90%); height: 330px; translate: -50% 0; display: flex; flex-direction: column; overflow: hidden;
+  background: #FBF5EE; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); animation: pop .25s ease-out; }
+@keyframes pop { from { scale: .92; opacity: 0; } }
+.bb-titlebar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; font: 600 .75rem system-ui, sans-serif; color: #8A7468; background: #efe6dc; }
+.bb-titlebar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .bb-titlebar i:nth-child(2) { background: #febc2e; } .bb-titlebar i:nth-child(3) { background: #28c840; }
+.bb-titlebar span { flex: 1; text-align: center; margin-right: 36px; }
+.bb-page { flex: 1; display: flex; flex-direction: column; padding: 18px 16px 14px; text-align: center; color: #3B2A24; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: radial-gradient(circle at 50% 0%, #FDEBE2 0, transparent 65%), #FBF5EE; }
+.bb-center { justify-content: center; }
+.bb-heart { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; margin: 0 auto 12px; border-radius: 50%; background: #F6E1D8; }
+.bb-heart svg { width: 24px; height: 24px; }
+.bb-eyebrow { margin: 0; font-size: 12px; color: #8A7468; }
+.bb-h1 { margin: 6px 0 0; font: 500 21px/1.2 ui-serif, 'New York', Georgia, serif; }
+.bb-note { margin: 8px 0 0; font-size: 13px; color: #8A7468; }
+.bb-actions { margin-top: auto; display: grid; gap: 7px; }
+.bb-actions button { height: 36px; font: 600 14px -apple-system, system-ui, sans-serif; border-radius: 10px; cursor: url('/ui/cursor.png') 4 2, pointer; }
+.bb-primary { border: 0; background: #C9624A; color: #FFF8F2; } .bb-primary:hover { background: #B5543E; }
+.bb-quiet { border: 1px solid #E8DCCF; background: transparent; color: #3B2A24; } .bb-quiet:hover { background: #F4EADF; }
+.bb-empty { position: absolute; inset: 22px 0 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; font: 600 .95rem var(--font-display); color: #3b2a24; }
+.bb-flow { margin: 1rem 0 0; font-size: .95rem; }
+@media (max-width: 760px) { .bobo-grid { grid-template-columns: 1fr; } }
