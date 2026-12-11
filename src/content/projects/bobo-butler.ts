@@ -30,6 +30,9 @@ const project: Project = {
 
 **The reply.** The listener polls the server's \`/status\` endpoint every quarter second and writes the reply code (\`BOBO_COMING\`, \`BOBO_SECOND\` or \`BOBO_MEETING\`) back to the Pico over serial, which shows it on the LCD.`,
   },
+  photos: [
+    { src: '/photos/bobo/progress-1.jpg', alt: 'Raspberry Pi Pico on a breadboard wired to a 16x2 LCD, before going into the casing', caption: 'pre-casing wire spaghetti' },
+  ],
   models: [
     { label: 'Base', src: '/models/bobo/base.bin', color: '#f7c6d0' },
     { label: 'Lid', src: '/models/bobo/lid.bin', color: '#bfe3ef' },
