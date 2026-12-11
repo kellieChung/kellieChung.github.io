@@ -10,11 +10,12 @@ const project: Project = {
   team: 'software',
   status: 'beta',
   tagline: 'A student planner that auto-syncs with Canvas.',
+  awards: ['Winner, Congressional App Challenge (NV-03)'],
   specialMove: 'Canvas Auto-Sync',
   stats: { hardware: 1, software: 5, aiCv: 4, realWorldData: 4, difficulty: 5 },
   myRole: 'Solo developer. I designed the application architecture and built the Canvas integration (through a Chrome extension), the database and assignment management, LLM integration for announcement analysis, and the prioritization system, which I developed and revised over time.',
   teamCredits: 'Solo project.',
-  tags: ['web app', 'productivity'],
+  tags: ['web app', 'productivity', 'Congressional App Challenge'],
   techStack: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Prisma', 'Auth.js', 'Tailwind CSS', 'Claude API', 'Chrome extension'],
   portrait: '/art/lodestar-sticker.webp',
   color: '#a0e7e5',
@@ -36,7 +37,7 @@ const project: Project = {
 **Personalities.** Deadline-first (the default order), Momentum (started tasks move up) and Focus (stay in one class this week). They reorder the list after scoring and never change the score itself. Momentum is guarded by a deadline check in study minutes, so promoting a task can never push work due today or overdue out of the way.
 
 **Cheap estimates.** Most tasks are typed without AI, from Canvas's own submission type or a confident keyword in the name. Only the rest go to Claude Haiku as one short line each.`,
-    results: 'In simulated semesters (200 runs at 75% workload), the Momentum personality missed about as many deadlines as Deadline-first (13.29 vs 13.47 per semester) while cutting switches between classes by about a third (124 vs 182). That is a model, not a study of real students.',
+    results: 'Lodestar won the Congressional App Challenge for Nevada\'s 3rd congressional district (NV-03). In simulated semesters (200 runs at 75% workload), the Momentum personality missed about as many deadlines as Deadline-first (13.29 vs 13.47 per semester) while cutting switches between classes by about a third (124 vs 182). That is a model, not a study of real students.',
   },
   gallery: [],
   clips: [

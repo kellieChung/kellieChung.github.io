@@ -32,7 +32,9 @@ export interface Project {
   techStack: string[]
   portrait: string
   color: string
-  links: { live?: string; repo?: string; video?: string }
+  links: { live?: string; repo?: string; video?: string; more?: { label: string; url: string }[] }
+  awards?: string[]
+  embeds?: { title: string; url: string; hint?: string }[] // extra scrollable pages shown under the live site
   episodes: Episode[]
   behindTheScenes: {
     problem: string

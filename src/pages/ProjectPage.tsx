@@ -54,6 +54,7 @@ export default function ProjectPage() {
           <p className="p1-banner"><span>Player 1</span> Fighter selected!</p>
           <p className="hero-tagline">{p.tagline}</p>
           <div className="badges"><TeamBadge team={p.team} /> <StatusBadge status={p.status} /></div>
+          {p.awards?.map((a) => <p className="award" key={a}><span aria-hidden="true">🏆</span> {a}</p>)}
           <p className="special"><span>Special Move</span> {p.specialMove}</p>
           <StatBars stats={p.stats} color={p.color} />
           <div className="role frame-cream"><h2>My Role</h2><p>{p.myRole}</p></div>
@@ -65,6 +66,7 @@ export default function ProjectPage() {
             {p.links.live && <a className="btn btn-primary" href={p.links.live} target="_blank" rel="noreferrer">▶ Live demo</a>}
             {p.links.repo && <a className="btn" href={p.links.repo} target="_blank" rel="noreferrer">Repo</a>}
             {p.links.video && <a className="btn" href={`https://www.youtube.com/watch?v=${p.links.video}`} target="_blank" rel="noreferrer">Video</a>}
+            {p.links.more?.map((l) => <a className="btn" key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
           </div>
         </div>
       </header>
