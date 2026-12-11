@@ -21,6 +21,9 @@ const project: Project = {
   links: {  },
   episodes: [],
   behindTheScenes: todoBTS(),
+  photos: [
+    { src: '/photos/pong/progress-1.jpg', alt: 'Breadboard prototype: Arduino Mega wired to two joysticks and an 8x8 LED matrix showing both paddles', caption: 'breadboard prototype, paddles lit' },
+  ],
   gallery: [],
   clips: [
     { src: '/video/pong/rally.mp4', poster: '/video/pong/rally.jpg', label: 'Rally', caption: 'Playing Pong on the LED matrix with the two joystick controllers, wired up on a breadboard.' },
