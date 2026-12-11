@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import '@fontsource-variable/fredoka'
 import '@fontsource-variable/nunito'
+import '@fontsource/caveat/600.css'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(

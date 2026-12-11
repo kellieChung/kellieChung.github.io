@@ -15,6 +15,8 @@ export interface Clip { src: string; poster: string; label: string; caption: str
 export interface Progress { title: string; before: Clip; after: Clip; note?: string }
 export interface GalleryItem { src: string; alt: string; caption: string }
 
+import type { DoodleName } from '../components/Doodles'
+
 export interface Project {
   id: string
   order: number
@@ -34,6 +36,7 @@ export interface Project {
   color: string
   links: { live?: string; repo?: string; video?: string; more?: { label: string; url: string }[] }
   awards?: string[]
+  scrap?: { doodles: DoodleName[]; notes: string[]; sticker?: DoodleName } // scrapbook decorations
   embeds?: { title: string; url: string; hint?: string }[] // extra scrollable pages shown under the live site
   episodes: Episode[]
   behindTheScenes: {

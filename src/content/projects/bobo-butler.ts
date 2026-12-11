@@ -30,6 +30,7 @@ const project: Project = {
 
 **The reply.** The listener polls the server's \`/status\` endpoint every quarter second and writes the reply code (\`BOBO_COMING\`, \`BOBO_SECOND\` or \`BOBO_MEETING\`) back to the Pico over serial, which shows it on the LCD.`,
   },
+  scrap: { doodles: ['teacup', 'heart', 'dog'], notes: ['made w/ love (and no sleep)', 'tea please ☕', 'happy birthday mom ♡'], sticker: 'heart' },
   gallery: [],
   interactive: 'bobo-butler',
 }

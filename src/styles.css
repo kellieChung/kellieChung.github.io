@@ -586,7 +586,7 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 
 /* ---------- Wide screens: project pages grow with the window ---------- */
 @media (min-width: 1400px) {
-  .page-project { max-width: min(94vw, 1900px); }
+  .page-project { --pw: min(94vw, 1900px); max-width: var(--pw); }
   .hero-stage { min-height: clamp(560px, 36vw, 860px); }
   .hero-stage .stage-portrait, .hero-stage .stage-portrait:has(.portrait-img) { width: min(88%, 760px); }
   .hero-stage .np-name { font-size: clamp(2.8rem, 3.2vw, 4.2rem); }
@@ -601,3 +601,54 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
   .browser iframe { height: min(85vh, 1000px); }
   .project .bts { max-width: 1100px; }
 }
+
+/* ---------- Scrapbook layer (project pages) ---------- */
+:root { --hand: 'Caveat', 'Comic Sans MS', cursive; }
+.project { position: relative; }
+.doodle { display: inline-block; pointer-events: none; }
+.doodle svg { display: block; width: 100%; height: auto; overflow: visible; }
+.stage-sticker { position: absolute; z-index: 2; top: 4%; right: 5%; width: clamp(64px, 9%, 130px); rotate: 12deg; filter: drop-shadow(0 3px 0 rgba(90, 51, 40, .35)); animation: wobble 3.2s ease-in-out infinite; }
+@keyframes wobble { 50% { rotate: 4deg; translate: 0 -4px; } }
+
+/* margin doodles: only where there is real margin to fill */
+.scrap-margins { display: none; }
+@media (min-width: 1500px) {
+  .scrap-margins { --gut: calc((100vw - var(--pw, 1280px)) / 2); display: block; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gut)); right: calc(-1 * var(--gut)); pointer-events: none; z-index: 0; overflow: hidden; }
+  .margin-doodle, .margin-note { position: absolute; width: min(calc(var(--gut) - 16px), 190px); margin: 0 8px; }
+  .margin-note { font: 600 clamp(1.5rem, 1.3vw, 2.2rem)/1.05 var(--hand); color: #8a3a22; text-align: center; }
+}
+.project > :not(.scrap-margins):not(.skip-bts) { position: relative; z-index: 1; }
+
+/* washi tape */
+.taped { position: relative; }
+.taped::before, .clip-frame::before, .browser::before, .gallery li::before, .bb-organizer::before, .gesture-screen::before {
+  content: ''; position: absolute; z-index: 4; top: -12px; left: 50%; width: 92px; height: 24px; translate: -50% 0; rotate: -4deg; pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgba(255, 179, 198, .85) 0 8px, rgba(255, 233, 162, .85) 8px 16px);
+  box-shadow: 0 1px 2px rgba(90, 51, 40, .2); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 4% 96%, 0 50%);
+}
+.clip-frame { overflow: visible; }
+.clip-frame video { border-radius: 10px; }
+.clip-frame::before { left: 20%; rotate: -8deg; }
+.clips-grid .clip:nth-child(2n) .clip-frame::before { left: 78%; rotate: 7deg; background: repeating-linear-gradient(-45deg, rgba(168, 216, 232, .85) 0 8px, rgba(255, 254, 235, .85) 8px 16px); }
+.browser { position: relative; overflow: visible; }
+.browser::before { left: 12%; rotate: -6deg; width: 110px; }
+.browser > .browser-bar { border-radius: 10px 10px 0 0; }
+.browser > iframe { border-radius: 0 0 10px 10px; }
+.gallery li { position: relative; }
+.gallery li:nth-child(odd)::before { rotate: 5deg; background: repeating-linear-gradient(45deg, rgba(191, 231, 181, .85) 0 8px, rgba(255, 254, 235, .85) 8px 16px); }
+
+/* slightly messy: things sit a little crooked */
+.clip:nth-child(3n+1) { rotate: -1.2deg; } .clip:nth-child(3n+2) { rotate: 1deg; } .clip:nth-child(3n) { rotate: -.6deg; }
+.compare .clip-before { rotate: -1.4deg; } .compare .clip-after { rotate: 1.2deg; }
+.gallery li:nth-child(4n+1) { rotate: -1.5deg; } .gallery li:nth-child(4n+2) { rotate: 1.2deg; } .gallery li:nth-child(4n+3) { rotate: .6deg; } .gallery li:nth-child(4n) { rotate: -.8deg; }
+.gallery button { background: #fff; padding: 8px 8px 0; } /* polaroid edge */
+.g-caption, .clip figcaption { font-size: 1rem; }
+.clip figcaption strong, .g-caption::first-line { font-family: var(--hand); font-size: 1.5rem; font-weight: 600; color: #8a3a22; }
+.hero-info { rotate: .4deg; }
+.hero-stage { rotate: -.6deg; }
+
+/* section headings get a marker swipe */
+.project section > h2, .project .bts > h2 { display: table; position: relative; padding: 0 .3rem; }
+.project section > h2::after, .project .bts > h2::after { content: ''; position: absolute; z-index: -1; left: -4px; right: -8px; bottom: .08em; height: .45em; rotate: -1deg;
+  background: color-mix(in srgb, var(--accent) 75%, transparent); border-radius: 3px 8px 4px 10px; }
+@media (prefers-reduced-motion: reduce) { .stage-sticker { animation: none; } }

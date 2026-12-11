@@ -21,6 +21,7 @@ const project: Project = {
   links: {  },
   episodes: [],
   behindTheScenes: todoBTS(),
+  scrap: { doodles: ['robot', 'star', 'heart'], notes: ['coral szn', 'the OG bot', 'go 987!'], sticker: 'heart' },
   gallery: [],
   clips: [
     { src: '/video/frc2025/scoring-climb.mp4', poster: '/video/frc2025/scoring-climb.jpg', label: 'Scoring and climbing', caption: 'A practice run: driving and scoring, then lining up on the cage to climb.', portrait: true },

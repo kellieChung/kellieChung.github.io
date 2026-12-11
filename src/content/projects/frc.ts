@@ -21,6 +21,7 @@ const project: Project = {
   links: {  },
   episodes: [],
   behindTheScenes: todoBTS(),
+  scrap: { doodles: ['robot', 'dog', 'star', 'bulb'], notes: ['it climbs!!', 'pose math go brrr', 'so many zip ties', '987 ♥'], sticker: 'star' },
   gallery: [],
   progress: {
     title: 'Climb: early build vs. competition robot',

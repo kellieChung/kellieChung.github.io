@@ -25,6 +25,7 @@ const project: Project = {
     problem: 'Davidson Academy Online is a fully virtual school of about 120 students, and it had no single place for student life: events, ideas, conversation and games.',
     approach: 'One students-only hub, themed as a small town: async events students join on their own time, an Idea Board for suggesting and voting on events, a forum, an arcade and official Student Council news. Data access and identity sit behind interfaces, so the local demo data and mock identity can be swapped for a real backend and school sign-in without a rewrite; live features like Blitz Cup games and arcade scores run on Firebase.',
   },
+  scrap: { doodles: ['house', 'cat', 'heart'], notes: ['population: DAO', 'town hall is open', 'built for my school ♡'], sticker: 'house' },
   gallery: [
     { src: '/shots/daotown/home.jpg', alt: 'DAOtown Home page (student names redacted)', caption: 'Home: greeting, the Blitz Cup chess bracket and round robin, sign-ups and the event poll.' },
     { src: '/shots/daotown/events.jpg', alt: 'DAOtown Events page (student names redacted)', caption: 'Events: async events that run for days, with sign-ups and a poll for what to run next.' },
