@@ -99,6 +99,11 @@ export default function ProjectPage() {
         {bts.problem && <><h3>The problem</h3><p>{bts.problem}</p></>}
         {bts.approach && <><h3>Approach</h3><p>{bts.approach}</p></>}
         {bts.iterations.length > 0 && <><h3>Iterations &amp; failures</h3><ol>{bts.iterations.map((t, k) => <li key={k}>{t}</li>)}</ol></>}
+        {p.logoEvolution && <><h3>Logo evolution</h3>
+          <ol className="logo-evo">{p.logoEvolution.map((l, k) => (
+            <li key={l.src}>{k > 0 && <span className="logo-arrow" aria-hidden="true">→</span>}
+              <figure><img src={l.src} alt={l.label} loading="lazy" /><figcaption>{l.label}</figcaption></figure></li>
+          ))}</ol></>}
         {bts.technicalDetails && <><h3>Technical details</h3><Markdown>{bts.technicalDetails}</Markdown></>}
         {bts.results && <><h3>Results</h3><p>{bts.results}</p></>}
         {bts.nextSteps && <><h3>Next steps</h3><p>{bts.nextSteps}</p></>}

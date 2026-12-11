@@ -34,6 +34,7 @@ export interface Project {
   color: string
   links: { live?: string; repo?: string; video?: string; more?: { label: string; url: string }[] }
   awards?: string[]
+  logoEvolution?: { src: string; label: string }[] // logo drafts → final, shown in Behind the Scenes
   models?: { label: string; src: string; color?: string }[] // 3D-printed parts shown in a viewer
   photos?: { src: string; alt: string; caption: string }[] // scrapbook polaroids
   embeds?: { title: string; url: string; hint?: string }[] // extra scrollable pages shown under the live site

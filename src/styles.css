@@ -677,3 +677,10 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .mv-canvas:active { cursor: grabbing; }
 .mv-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-weight: 700; }
 .mv-hint { margin: 0; text-align: center; font-size: .9rem; opacity: .75; }
+.logo-evo { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.logo-evo li { display: flex; align-items: center; gap: 1rem; }
+.logo-evo figure { margin: 0; background: #fff; padding: 8px 8px 0; border: 2px solid var(--outline); border-radius: 4px; box-shadow: 0 5px 0 rgba(90, 51, 40, .25); rotate: -2deg; }
+.logo-evo li:nth-child(even) figure { rotate: 2deg; }
+.logo-evo img { display: block; width: clamp(120px, 18vw, 200px); aspect-ratio: 1; border-radius: 12%; }
+.logo-evo figcaption { font: 600 1.3rem/1.1 var(--hand); color: #8a3a22; text-align: center; padding: .35rem 0 .5rem; }
+.logo-arrow { font-size: 2rem; font-weight: 700; }
