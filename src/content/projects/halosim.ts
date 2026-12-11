@@ -23,7 +23,12 @@ const project: Project = {
   behindTheScenes: {
     ...todoBTS(),
     problem: 'Judging whether a lander could survive at a candidate site near the Moon\'s south pole: when is sunlight available for power, and when is there contact with Earth?',
-    approach: 'Stand at a site, look around in 3D, and see sunlight and Earth-contact windows. Uses NASA LOLA terrain data with JPL-validated Sun/Earth positions across 9 south-pole sites, plus a Moon Base game about lunar ice. TODO: more detail.',
+    approach: 'Stand at a site, look around in 3D, and see sunlight and Earth-contact windows. Uses NASA LOLA terrain data with JPL-validated Sun/Earth positions across 9 south-pole sites, plus a Moon Base game about lunar ice.',
+    technicalDetails: `**Real data, precomputed offline.** A Python pipeline (NumPy, rasterio, SpiceyPy) reads NASA LOLA elevation maps (5 m per pixel where available, 10 m for two sites) and SPICE ephemeris kernels. For each site it builds an 11 × 11 grid of standing spots 1 km apart and computes the terrain horizon and the Sun and Earth positions over time. Sun and Earth positions are validated against JPL Horizons.
+
+**Static web app.** The browser loads the precomputed JSON and terrain files and renders them with Three.js: a 3D Moon globe to pick a site, a 360° view from the surface, and a time bar that plays a month of sunlight, Earth contact and statistics. A mast slider (3 to 30 m) raises the solar panel and antenna to show how much a tower helps.
+
+**Moon Base mode (ages ~9 to 13).** A game on the same physics: compare three landing spots, land, see how each would have turned out on the real sky, then make rocket fuel from crater ice before time runs out. Sunlight, Earth contact and slopes are real; ice amounts and machines are labelled hypothetical.`,
   },
   gallery: [],
   credits: 'UI art: Sprout Lands asset pack (recolored). 3D models: NASA.',

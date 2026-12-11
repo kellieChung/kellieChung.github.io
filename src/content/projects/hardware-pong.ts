@@ -15,7 +15,7 @@ const project: Project = {
   myRole: 'Solo project: I built it from scratch, wiring the 8×8 LED matrix and two joysticks on a breadboard and writing the game so two players can rally head to head.',
   teamCredits: 'Solo project.',
   tags: ['LED matrix', 'game', 'electronics'],
-  techStack: ['TODO'],
+  techStack: ['Arduino', 'C++', '8×8 LED matrix', 'Analog joysticks', 'Breadboard wiring'],
   portrait: '/art/pong-sticker.webp',
   color: '#caffbf',
   links: {  },

@@ -24,7 +24,7 @@ export default function Home() {
       <header className="home-header">
         <div>
           <h1 className="site-title">Kellie Chung</h1>
-          <p className="intro">TODO: one-line intro.</p>
+          <p className="intro">Hands-on builder: robotics, computer vision, hardware and software. Pick a fighter to see the build.</p>
         </div>
         <div className="header-actions">
           <PlayerCard />

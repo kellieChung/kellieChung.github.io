@@ -28,13 +28,14 @@ export default function ProjectPage() {
   const prev = projects[(i - 1 + projects.length) % projects.length]
   const next = projects[(i + 1) % projects.length]
   const bts = p.behindTheScenes
+  const hasBts = !!(bts.problem || bts.approach || bts.iterations.length || bts.technicalDetails || bts.results || bts.nextSteps)
 
   return (
     <main className="page page-project project" style={{ ['--accent' as string]: p.color }}>
       <nav className="topnav" aria-label="Project navigation">
         <Link className="btn" to="/"><img className="arrow" src="/ui/arrow-left.png" alt="" /> Back to Select</Link>
       </nav>
-      <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes <img className="arrow arrow-down" src="/ui/arrow-down.png" alt="" /></a>
+      {hasBts && <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes <img className="arrow arrow-down" src="/ui/arrow-down.png" alt="" /></a>}
 
       <header className="hero">
         <div className="stage hero-stage" style={{ ['--accent' as string]: p.color }}>
@@ -77,17 +78,17 @@ export default function ProjectPage() {
 
 
 
-      <article id="behind-the-scenes" className="bts frame-card" aria-labelledby="h-bts" tabIndex={-1}>
+      {hasBts && <article id="behind-the-scenes" className="bts frame-card" aria-labelledby="h-bts" tabIndex={-1}>
         <h2 id="h-bts">Behind the Scenes</h2>
-        <h3>The problem</h3><p>{bts.problem}</p>
-        <h3>Approach</h3><p>{bts.approach}</p>
-        <h3>Iterations &amp; failures</h3><ol>{bts.iterations.map((t, k) => <li key={k}>{t}</li>)}</ol>
-        <h3>Technical details</h3><Markdown>{bts.technicalDetails}</Markdown>
-        <h3>Results</h3><p>{bts.results}</p>
-        <h3>Next steps</h3><p>{bts.nextSteps}</p>
-        <h3>Team credits</h3><p>{p.teamCredits}</p>
+        {bts.problem && <><h3>The problem</h3><p>{bts.problem}</p></>}
+        {bts.approach && <><h3>Approach</h3><p>{bts.approach}</p></>}
+        {bts.iterations.length > 0 && <><h3>Iterations &amp; failures</h3><ol>{bts.iterations.map((t, k) => <li key={k}>{t}</li>)}</ol></>}
+        {bts.technicalDetails && <><h3>Technical details</h3><Markdown>{bts.technicalDetails}</Markdown></>}
+        {bts.results && <><h3>Results</h3><p>{bts.results}</p></>}
+        {bts.nextSteps && <><h3>Next steps</h3><p>{bts.nextSteps}</p></>}
+        {p.teamCredits && <><h3>Team credits</h3><p>{p.teamCredits}</p></>}
         {p.credits && <><h3>Asset credits</h3><p>{p.credits}</p></>}
-      </article>
+      </article>}
 
 
       <nav className="prevnext" aria-label="Other fighters">

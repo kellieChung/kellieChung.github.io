@@ -16,11 +16,9 @@ export default function PlayerCard() {
       {open && (
         <section id="about" className="about frame-card" aria-label="About me">
           <h2>About</h2>
-          <p>TODO: a short about-me paragraph.</p>
+          <p>I build things that work in the real world: lead programmer for FRC Team 987, The Highrollers, plus computer vision, hardware builds and full-stack web apps used by real students.</p>
           <ul>
-            <li>TODO: email / contact link</li>
-            <li>TODO: GitHub link</li>
-            <li>TODO: resume link</li>
+            <li><a href="https://github.com/kellieChung" target="_blank" rel="noreferrer">GitHub: kellieChung</a></li>
           </ul>
         </section>
       )}

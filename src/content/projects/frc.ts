@@ -13,7 +13,7 @@ const project: Project = {
   specialMove: 'Velocity-Compensated Shot',
   stats: { hardware: 4, software: 5, aiCv: 4, realWorldData: 5, difficulty: 5 },
   myRole: 'Lead programmer for FRC Team 987, The Highrollers. I led software development for the competition robot in C++ with WPILib: designing, programming and debugging robot systems. I developed the pose-estimation and shoot-on-the-move systems, using mathematical transformations and coordinate geometry to improve localization and autonomous performance. It was a team effort: a mentor helped with the shoot-on-the-move framework, and much of the rest of the robot code was written by mentors and teammates.',
-  teamCredits: 'FRC Team 987, The Highrollers: mentors and teammates. TODO: names to credit, if any.',
+  teamCredits: 'FRC Team 987, The Highrollers: mentors and teammates.',
   tags: ['FRC', 'robotics', 'pose estimation'],
   techStack: ['C++', 'WPILib'],
   portrait: '/art/frc-sticker.webp',

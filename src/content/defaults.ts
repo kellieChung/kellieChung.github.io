@@ -9,10 +9,5 @@ export const todoEpisodes = (): Episode[] =>
   }))
 
 export const todoBTS = (): Project['behindTheScenes'] => ({
-  problem: 'TODO: what problem were you solving?',
-  approach: 'TODO: describe your approach.',
-  iterations: ['TODO: what failed first, and what you changed.'],
-  technicalDetails: 'TODO: technical details (markdown; code blocks welcome).',
-  results: 'TODO: results / measurable outcomes.',
-  nextSteps: 'TODO: next steps.',
+  problem: '', approach: '', iterations: [], technicalDetails: '', results: '', nextSteps: '',
 })
