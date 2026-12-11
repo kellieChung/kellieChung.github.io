@@ -583,3 +583,21 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
   background: linear-gradient(#fff3b8, var(--butter)); border: 3px solid var(--outline); border-radius: 999px; box-shadow: 0 4px 0 var(--outline); }
 .demo-extra { margin-top: 2rem; }
 .demo-extra h3 { margin: 0 0 .6rem; font-size: 1.3rem; }
+
+/* ---------- Wide screens: project pages grow with the window ---------- */
+@media (min-width: 1400px) {
+  .page-project { max-width: min(94vw, 1900px); }
+  .hero-stage { min-height: clamp(560px, 36vw, 860px); }
+  .hero-stage .stage-portrait, .hero-stage .stage-portrait:has(.portrait-img) { width: min(88%, 760px); }
+  .hero-stage .np-name { font-size: clamp(2.8rem, 3.2vw, 4.2rem); }
+  .hero-stage .np-title { font-size: clamp(.9rem, .8vw, 1.2rem); }
+  .project .hero-info { font-size: clamp(1rem, .55vw + .55rem, 1.25rem); }
+  .project .hero-tagline { font-size: 1.3em; }
+  .project .role p { font-size: 1.05em; }
+  .project .hero-info .stat dt { font-size: .95em; }
+  .project .hero-info .stat { grid-template-columns: 9.5em 1fr; }
+  .project .hero-info .chip, .project .hero-info .badge { font-size: .8em; }
+  .project .hero-info .btn { font-size: 1.1em; }
+  .browser iframe { height: min(85vh, 1000px); }
+  .project .bts { max-width: 1100px; }
+}
