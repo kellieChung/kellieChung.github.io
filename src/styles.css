@@ -667,3 +667,13 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .polaroids figure:hover { rotate: 0deg; scale: 1.04; }
 .polaroids img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .polaroids figcaption { font: 600 1.6rem/1.1 var(--hand); color: #8a3a22; text-align: center; padding: .5rem .3rem .7rem; }
+
+/* ---------- 3D model viewer ---------- */
+.model-viewer { position: relative; background: radial-gradient(circle at 50% 40%, #fffdf2, #f3e3cf); border: 3px solid var(--outline); border-radius: 14px; box-shadow: 0 6px 0 var(--outline); padding: .8rem; }
+.mv-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
+.mv-tabs button { font: 700 1rem var(--font-display); padding: .3rem 1rem; border: 2px solid var(--outline); border-radius: 999px; background: #fff; cursor: pointer; }
+.mv-tabs button.on { background: var(--outline); color: #fff; }
+.mv-canvas { position: relative; height: min(60vh, 560px); cursor: grab; touch-action: none; }
+.mv-canvas:active { cursor: grabbing; }
+.mv-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-weight: 700; }
+.mv-hint { margin: 0; text-align: center; font-size: .9rem; opacity: .75; }

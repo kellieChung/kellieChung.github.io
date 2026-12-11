@@ -30,6 +30,11 @@ const project: Project = {
 
 **The reply.** The listener polls the server's \`/status\` endpoint every quarter second and writes the reply code (\`BOBO_COMING\`, \`BOBO_SECOND\` or \`BOBO_MEETING\`) back to the Pico over serial, which shows it on the LCD.`,
   },
+  models: [
+    { label: 'Base', src: '/models/bobo/base.bin', color: '#f7c6d0' },
+    { label: 'Lid', src: '/models/bobo/lid.bin', color: '#bfe3ef' },
+    { label: 'Knob', src: '/models/bobo/knob.bin', color: '#fde9a2' },
+  ],
   gallery: [],
   interactive: 'bobo-butler',
 }

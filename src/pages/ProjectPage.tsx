@@ -9,6 +9,7 @@ import Sparkles from '../components/Sparkles'
 import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
 import Polaroids, { PhotoMargins } from '../components/project/Polaroids'
+const ModelViewer = lazy(() => import('../components/project/ModelViewer'))
 import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
 
@@ -75,6 +76,13 @@ export default function ProjectPage() {
       </header>
 
       <Polaroids p={p} />
+      {p.models && (
+        <section className="models" aria-labelledby="h-models">
+          <h2 id="h-models">3D-Printed Parts</h2>
+          <p className="demo-hint">The actual CAD files I printed the enclosure from.</p>
+          <Suspense fallback={<p>Loading 3D viewer…</p>}><ModelViewer parts={p.models} /></Suspense>
+        </section>
+      )}
       <VideoClips p={p} />
 
       {p.interactive === 'gesture-mouse' && <Suspense fallback={null}><GestureDemo /></Suspense>}
