@@ -10,7 +10,6 @@ export default function PlayerCard() {
         <span>
           <span className="pc-label">Player 1</span>
           <span className="pc-name">Kellie Chung</span>
-          <span className="pc-main">Main: Robotics / CV</span>
         </span>
       </button>
       {open && (
