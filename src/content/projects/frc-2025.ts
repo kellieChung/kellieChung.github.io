@@ -22,6 +22,11 @@ const project: Project = {
   episodes: [],
   behindTheScenes: todoBTS(),
   scrap: { doodles: ['robot', 'star', 'heart'], notes: ['coral szn', 'the OG bot', 'go 987!'], sticker: 'heart' },
+  photos: [
+    { src: '/photos/frc2025/team-1.jpg', alt: 'Holding a clear acrylic trophy in the stands', caption: 'trophy in hand!!' },
+    { src: '/photos/frc2025/team-2.jpg', alt: 'Arena scoreboard: Final 2, Alliance 1 with 987 wins 153 to 135, wins 2 to 0', caption: 'Final 2: 153–135. 2–0!' },
+    { src: '/photos/frc2025/team-3.jpg', alt: 'Packed Curie Division arena at the FRC Championship', caption: 'Curie Division at Champs' },
+  ],
   gallery: [],
   clips: [
     { src: '/video/frc2025/scoring-climb.mp4', poster: '/video/frc2025/scoring-climb.jpg', label: 'Scoring and climbing', caption: 'A practice run: driving and scoring, then lining up on the cage to climb.', portrait: true },
