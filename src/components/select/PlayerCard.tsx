@@ -18,6 +18,7 @@ export default function PlayerCard() {
           <h2>About</h2>
           <p>I build things that work in the real world: lead programmer for FRC Team 987, The Highrollers, plus computer vision, hardware builds and full-stack web apps used by real students.</p>
           <ul>
+            <li><a href="mailto:kelliecpiano@gmail.com">Email: kelliecpiano@gmail.com</a></li>
             <li><a href="https://github.com/kellieChung" target="_blank" rel="noreferrer">GitHub: kellieChung</a></li>
           </ul>
         </section>
