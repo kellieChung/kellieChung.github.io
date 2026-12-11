@@ -31,8 +31,9 @@ const project: Project = {
 **Moon Base mode (ages ~9 to 13).** A game on the same physics: compare three landing spots, land, see how each would have turned out on the real sky, then make rocket fuel from crater ice before time runs out. Sunlight, Earth contact and slopes are real; ice amounts and machines are labelled hypothetical.`,
   },
   photos: [
-    { src: '/photos/halosim/concept-sketch.jpg', alt: 'Hand-drawn concept sketch: a 3D moon site-select screen and a panorama simulation screen with a time slider and stats panel', caption: 'initial concept sketch (mwhahaah)' },
+    { src: '/photos/halosim/concept-sketch.jpg', alt: 'Hand-drawn concept sketch: a 3D moon site-select screen and a panorama simulation screen with a time slider and stats panel', caption: 'initial concept sketch' },
     { src: '/photos/halosim/team-logo.jpg', alt: 'Team logo: a frog catching a fly with its tongue under the equation T squared equals K a cubed', caption: 'team logo, drawn by my friend' },
+    { src: '/photos/halosim/convo.jpg', alt: 'Team chat full of sound effect links (ta-da, sad violin), ElevenLabs and the project repo', caption: 'our cursed convo history' },
   ],
   gallery: [],
   credits: 'UI art: Sprout Lands asset pack (recolored). 3D models: NASA.',
