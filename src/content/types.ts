@@ -36,6 +36,7 @@ export interface Project {
   color: string
   links: { live?: string; repo?: string; video?: string; more?: { label: string; url: string }[] }
   awards?: string[]
+  photos?: { src: string; alt: string; caption: string }[] // scrapbook polaroids
   scrap?: { doodles: DoodleName[]; notes: string[]; sticker?: DoodleName } // scrapbook decorations
   embeds?: { title: string; url: string; hint?: string }[] // extra scrollable pages shown under the live site
   episodes: Episode[]

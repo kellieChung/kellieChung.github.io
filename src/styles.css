@@ -652,3 +652,16 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 .project section > h2::after, .project .bts > h2::after { content: ''; position: absolute; z-index: -1; left: -4px; right: -8px; bottom: .08em; height: .45em; rotate: -1deg;
   background: color-mix(in srgb, var(--accent) 75%, transparent); border-radius: 3px 8px 4px 10px; }
 @media (prefers-reduced-motion: reduce) { .stage-sticker { animation: none; } }
+
+/* ---------- Polaroid photo strip ---------- */
+.polaroids ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2.2rem 1.8rem; }
+.polaroids li { position: relative; }
+.polaroids li::before { content: ''; position: absolute; z-index: 2; top: -12px; left: 50%; width: 84px; height: 22px; translate: -50% 0; rotate: -5deg;
+  background: repeating-linear-gradient(45deg, rgba(255, 179, 198, .85) 0 8px, rgba(255, 233, 162, .85) 8px 16px); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 4% 96%, 0 50%); }
+.polaroids li:nth-child(even)::before { rotate: 6deg; background: repeating-linear-gradient(-45deg, rgba(168, 216, 232, .85) 0 8px, rgba(255, 254, 235, .85) 8px 16px); }
+.polaroids figure { margin: 0; background: #fff; padding: 10px 10px 0; border: 2px solid var(--outline); border-radius: 4px; box-shadow: 0 6px 0 rgba(90, 51, 40, .25); transition: rotate .2s, scale .2s; }
+.polaroids li:nth-child(4n+1) figure { rotate: -3deg; } .polaroids li:nth-child(4n+2) figure { rotate: 2deg; }
+.polaroids li:nth-child(4n+3) figure { rotate: -1.5deg; } .polaroids li:nth-child(4n) figure { rotate: 3deg; }
+.polaroids figure:hover { rotate: 0deg; scale: 1.04; }
+.polaroids img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroids figcaption { font: 600 1.6rem/1.1 var(--hand); color: #8a3a22; text-align: center; padding: .5rem .3rem .7rem; }

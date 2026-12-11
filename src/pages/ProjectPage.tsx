@@ -9,6 +9,7 @@ import Sparkles from '../components/Sparkles'
 import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
 import { Doodle, ScrapMargins } from '../components/Doodles'
+import Polaroids from '../components/project/Polaroids'
 import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
 
@@ -75,6 +76,7 @@ export default function ProjectPage() {
         </div>
       </header>
 
+      <Polaroids p={p} />
       <VideoClips p={p} />
 
       {p.interactive === 'gesture-mouse' && <Suspense fallback={null}><GestureDemo /></Suspense>}
