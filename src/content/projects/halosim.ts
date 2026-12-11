@@ -30,7 +30,6 @@ const project: Project = {
 
 **Moon Base mode (ages ~9 to 13).** A game on the same physics: compare three landing spots, land, see how each would have turned out on the real sky, then make rocket fuel from crater ice before time runs out. Sunlight, Earth contact and slopes are real; ice amounts and machines are labelled hypothetical.`,
   },
-  scrap: { doodles: ['moon', 'moonCheese', 'rocket', 'star'], notes: ['the moon is not cheese (we checked)', 'T² = Ka³', 'can my lander survive??', 'go artemis!'], sticker: 'moon' },
   gallery: [],
   credits: 'UI art: Sprout Lands asset pack (recolored). 3D models: NASA.',
 }

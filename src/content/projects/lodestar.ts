@@ -39,7 +39,6 @@ const project: Project = {
 **Cheap estimates.** Most tasks are typed without AI, from Canvas's own submission type or a confident keyword in the name. Only the rest go to Claude Haiku as one short line each.`,
     results: 'Lodestar won the Congressional App Challenge for Nevada\'s 3rd congressional district (NV-03). In simulated semesters (200 runs at 75% workload), the Momentum personality missed about as many deadlines as Deadline-first (13.29 vs 13.47 per semester) while cutting switches between classes by about a third (124 vs 182). That is a model, not a study of real students.',
   },
-  scrap: { doodles: ['star', 'cat', 'bulb'], notes: ['procrastinators unite', 'do the frog first 🐸', 'it’s a feature'], sticker: 'star' },
   gallery: [],
   clips: [
     { src: '/video/lodestar/promo.mp4', poster: '/video/lodestar/promo.jpg', label: 'Promo video', caption: 'The Lodestar promo video (with sound).', audio: true },

@@ -8,8 +8,7 @@ import StatBars from '../components/select/StatBars'
 import Sparkles from '../components/Sparkles'
 import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
-import { Doodle, ScrapMargins } from '../components/Doodles'
-import Polaroids from '../components/project/Polaroids'
+import Polaroids, { PhotoMargins } from '../components/project/Polaroids'
 import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
 
@@ -40,12 +39,11 @@ export default function ProjectPage() {
       </nav>
       {hasBts && <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes <img className="arrow arrow-down" src="/ui/arrow-down.png" alt="" /></a>}
 
-      {p.scrap && <ScrapMargins doodles={p.scrap.doodles} notes={p.scrap.notes} />}
+      {p.photos && <PhotoMargins photos={p.photos} />}
 
       <header className="hero">
         <div className="stage hero-stage" style={{ ['--accent' as string]: p.color }}>
           <div className="sunburst" aria-hidden="true" />
-          {p.scrap?.sticker && <Doodle name={p.scrap.sticker} className="stage-sticker" />}
           <Sparkles />
           <div className="stage-inner">
             <div className="stage-portrait hero-bob"><Portrait p={p} /></div>

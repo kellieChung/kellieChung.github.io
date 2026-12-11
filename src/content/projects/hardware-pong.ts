@@ -21,7 +21,6 @@ const project: Project = {
   links: {  },
   episodes: [],
   behindTheScenes: todoBTS(),
-  scrap: { doodles: ['controller', 'star', 'cat'], notes: ['8×8 = 64 tiny lights', 'rematch?', 'beep boop'], sticker: 'controller' },
   gallery: [],
   clips: [
     { src: '/video/pong/rally.mp4', poster: '/video/pong/rally.jpg', label: 'Rally', caption: 'Playing Pong on the LED matrix with the two joystick controllers, wired up on a breadboard.' },

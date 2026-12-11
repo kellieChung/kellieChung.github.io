@@ -21,7 +21,6 @@ const project: Project = {
   links: {  },
   episodes: [],
   behindTheScenes: todoBTS(),
-  scrap: { doodles: ['robot', 'dog', 'star', 'bulb'], notes: ['it climbs!!', 'pose math go brrr', 'so many zip ties', '987 ♥'], sticker: 'star' },
   photos: [
     { src: '/photos/frc/team-1.jpg', alt: 'Kellie typing on a laptop at the robot in the shop', caption: 'deploying code in the shop' },
     { src: '/photos/frc/team-2.jpg', alt: 'Arena scoreboard: red alliance with 987 wins 448 to 48, high score', caption: 'Qual 68: 448–48. high score!!' },

@@ -43,7 +43,6 @@ After any mode ends, the cursor waits 0.5 s before moving again, so changing ges
 **OS integration.** On macOS, scrolling posts smooth pixel scroll events and media keys go through Quartz, and volume is set with AppleScript on a background thread so the camera loop never blocks. Every threshold lives in \`config.json\`.`,
     nextSteps: 'So far it has only been rigorously tested on macOS; next is the same level of testing on Windows.',
   },
-  scrap: { doodles: ['catCursor', 'cat', 'star'], notes: ['look ma, no mouse', 'pinch to click!', 'the cat wants the cursor'], sticker: 'catCursor' },
   gallery: [],
   interactive: 'gesture-mouse',
 }

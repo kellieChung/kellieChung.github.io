@@ -21,7 +21,6 @@ const project: Project = {
   links: {  },
   episodes: [],
   behindTheScenes: todoBTS(),
-  scrap: { doodles: ['robot', 'star', 'heart'], notes: ['coral szn', 'the OG bot', 'go 987!'], sticker: 'heart' },
   photos: [
     { src: '/photos/frc2025/team-1.jpg', alt: 'Holding a clear acrylic trophy in the stands', caption: 'trophy in hand!!' },
     { src: '/photos/frc2025/team-2.jpg', alt: 'Arena scoreboard: Final 2, Alliance 1 with 987 wins 153 to 135, wins 2 to 0', caption: 'Final 2: 153–135. 2–0!' },
