@@ -24,7 +24,7 @@ async function loadMesh(src: string) {
   return flat
 }
 
-export default function ModelViewer({ parts }: { parts: Part[] }) {
+export default function ModelViewer({ parts, compact }: { parts: Part[]; compact?: boolean }) {
   const host = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -64,7 +64,7 @@ export default function ModelViewer({ parts }: { parts: Part[] }) {
   }, [active, parts])
 
   return (
-    <div className="model-viewer">
+    <div className={`model-viewer${compact ? ' compact' : ''}`}>
       <div className="mv-tabs" role="tablist">
         {parts.map((p, i) => (
           <button key={p.src} role="tab" aria-selected={i === active} className={i === active ? 'on' : ''} onClick={() => setActive(i)}>{p.label}</button>
@@ -73,7 +73,7 @@ export default function ModelViewer({ parts }: { parts: Part[] }) {
       <div className="mv-canvas" ref={host} aria-label={`3D model of the ${parts[active].label}. Drag to rotate, scroll to zoom.`} role="img">
         {loading && <p className="mv-loading">Loading model…</p>}
       </div>
-      <p className="mv-hint">Drag to spin · scroll or pinch to zoom</p>
+      {!compact && <p className="mv-hint">Drag to spin · scroll or pinch to zoom</p>}
     </div>
   )
 }

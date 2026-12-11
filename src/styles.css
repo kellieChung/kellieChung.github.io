@@ -611,14 +611,25 @@ kbd { display: inline-block; min-width: 1.7em; margin-right: .2rem; padding: 0 .
 /* margin doodles: only where there is real margin to fill */
 .scrap-margins { display: none; }
 @media (min-width: 1800px) {
-  .scrap-margins { --gut: calc((100vw - var(--pw, 1280px)) / 2); display: block; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gut)); right: calc(-1 * var(--gut)); pointer-events: none; z-index: 0; overflow: hidden; }
+  .scrap-margins { --gut: calc((100vw - var(--pw, 1280px)) / 2); display: block; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gut)); right: calc(-1 * var(--gut)); pointer-events: none; z-index: 2; overflow: hidden; }
   .margin-photo { position: absolute; width: min(calc(var(--gut) - 24px), 230px); margin: 0 12px; background: #fff; padding: 8px 8px 0; border: 2px solid var(--outline); border-radius: 4px; box-shadow: 0 6px 0 rgba(90, 51, 40, .25); }
   .margin-photo::before { content: ''; position: absolute; top: -10px; left: 50%; width: 70px; height: 20px; translate: -50% 0; rotate: -6deg;
     background: repeating-linear-gradient(45deg, rgba(255, 179, 198, .85) 0 8px, rgba(255, 233, 162, .85) 8px 16px); }
   .margin-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
   .margin-photo figcaption { font: 600 1.25rem/1.1 var(--hand); color: #8a3a22; text-align: center; padding: .35rem .2rem .5rem; }
   /* photos live in the margins here, so skip the strip */
-  .project:has(.scrap-margins) .polaroids { display: none; }
+  .margin-photo { pointer-events: auto; }
+  .margin-photo video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .margin-cad { width: min(calc(var(--gut) - 24px), 300px); }
+  .tid-title { margin: .1rem 0 .4rem; font: 600 1.35rem/1 var(--hand); color: #8a3a22; text-align: center; }
+  .tid-logos { list-style: none; margin: 0; padding: 0 0 .5rem; display: grid; gap: .3rem; justify-items: center; }
+  .tid-logos li { display: grid; justify-items: center; }
+  .tid-logos li + li::before { content: '↓'; font-weight: 700; }
+  .tid-logos img { width: 62%; aspect-ratio: 1; border-radius: 14%; }
+  .tid-logos span { font: 600 1.1rem/1 var(--hand); color: #8a3a22; text-align: center; }
+  .model-viewer.compact { border-width: 2px; box-shadow: none; padding: .3rem; margin-bottom: .5rem; }
+  .model-viewer.compact .mv-tabs button { font-size: .75rem; padding: .1rem .5rem; }
+  .model-viewer.compact .mv-canvas { height: 220px; }
 }
 .project > :not(.scrap-margins):not(.skip-bts) { position: relative; z-index: 1; }
 

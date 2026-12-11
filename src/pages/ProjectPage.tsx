@@ -8,7 +8,7 @@ import StatBars from '../components/select/StatBars'
 import Sparkles from '../components/Sparkles'
 import Demo from '../components/project/Demo'
 import VideoClips from '../components/project/VideoClips'
-import Polaroids, { PhotoMargins } from '../components/project/Polaroids'
+import Polaroids, { Sidelines, useSidelines } from '../components/project/Polaroids'
 const ModelViewer = lazy(() => import('../components/project/ModelViewer'))
 import Gallery from '../components/project/Gallery'
 import Markdown from '../components/project/Markdown'
@@ -30,6 +30,7 @@ export default function ProjectPage() {
   const i = projects.indexOf(p)
   const prev = projects[(i - 1 + projects.length) % projects.length]
   const next = projects[(i + 1) % projects.length]
+  const side = useSidelines()
   const bts = p.behindTheScenes
   const hasBts = !!(bts.problem || bts.approach || bts.iterations.length || bts.technicalDetails || bts.results || bts.nextSteps)
 
@@ -40,7 +41,7 @@ export default function ProjectPage() {
       </nav>
       {hasBts && <a className="btn skip-bts" href="#behind-the-scenes">Skip to Behind the Scenes <img className="arrow arrow-down" src="/ui/arrow-down.png" alt="" /></a>}
 
-      {p.photos && <PhotoMargins photos={p.photos} />}
+      {side && <Sidelines p={p} />}
 
       <header className="hero">
         <div className="stage hero-stage" style={{ ['--accent' as string]: p.color }}>
@@ -75,15 +76,15 @@ export default function ProjectPage() {
         </div>
       </header>
 
-      <Polaroids p={p} />
-      {p.models && (
+      {!side && <Polaroids p={p} />}
+      {!side && p.models && (
         <section className="models" aria-labelledby="h-models">
           <h2 id="h-models">3D-Printed Parts</h2>
           <p className="demo-hint">The actual CAD files I printed the enclosure from.</p>
           <Suspense fallback={<p>Loading 3D viewer…</p>}><ModelViewer parts={p.models} /></Suspense>
         </section>
       )}
-      <VideoClips p={p} />
+      <VideoClips p={side ? { ...p, clips: p.clips?.filter((c) => !c.sideline) } : p} />
 
       {p.interactive === 'gesture-mouse' && <Suspense fallback={null}><GestureDemo /></Suspense>}
       {p.interactive === 'bobo-butler' && <Suspense fallback={null}><BoboDemo /></Suspense>}
@@ -99,7 +100,7 @@ export default function ProjectPage() {
         {bts.problem && <><h3>The problem</h3><p>{bts.problem}</p></>}
         {bts.approach && <><h3>Approach</h3><p>{bts.approach}</p></>}
         {bts.iterations.length > 0 && <><h3>Iterations &amp; failures</h3><ol>{bts.iterations.map((t, k) => <li key={k}>{t}</li>)}</ol></>}
-        {p.logoEvolution && <><h3>Logo evolution</h3>
+        {!side && p.logoEvolution && <><h3>Logo evolution</h3>
           <ol className="logo-evo">{p.logoEvolution.map((l, k) => (
             <li key={l.src}>{k > 0 && <span className="logo-arrow" aria-hidden="true">→</span>}
               <figure><img src={l.src} alt={l.label} loading="lazy" /><figcaption>{l.label}</figcaption></figure></li>

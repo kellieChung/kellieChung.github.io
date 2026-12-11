@@ -34,7 +34,7 @@ const project: Project = {
     { src: '/photos/bobo/progress-1.jpg', alt: 'Raspberry Pi Pico on a breadboard wired to a 16x2 LCD, before going into the casing', caption: 'pre-casing wire spaghetti' },
   ],
   clips: [
-    { src: '/video/bobo/print-timelapse.mp4', poster: '/video/bobo/print-timelapse.jpg', label: 'Print timelapse', caption: 'The base printing layer by layer, tree supports and all.' },
+    { src: '/video/bobo/print-timelapse.mp4', poster: '/video/bobo/print-timelapse.jpg', label: 'Print timelapse', caption: 'The base printing layer by layer, tree supports and all.', sideline: true },
   ],
   models: [
     { label: 'Base', src: '/models/bobo/base.bin', color: '#f7c6d0' },
